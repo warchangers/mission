@@ -110,17 +110,29 @@
       logo.addEventListener('complete', cb);
     } catch (e) { cb(); }
   }
-  /* 1) the M opens; 2) if the slides are still loading, the full MISSION logo plays while they finish */
-  play('M', function () {
-    if (loadDone) { logoDone = true; finish(); return; }
-    play('MISSION', function () { logoDone = true; finish(); });
-  });
-  setTimeout(function () { logoDone = true; finish(); }, 12000);     // safety net
+  /* 1) the M opens 3 times; 2) while slides still load, the MISSION logo plays, pauses 2 s, plays again… */
+  var mRuns = 0;
+  function playM() {
+    play('M', function () {
+      mRuns++;
+      if (mRuns < 3) playM();
+      else if (loadDone) { logoDone = true; finish(); }
+      else playLogo();
+    });
+  }
+  function playLogo() {
+    play('MISSION', function () {
+      if (loadDone) { logoDone = true; finish(); return; }
+      setTimeout(function () { if (loadDone) { logoDone = true; finish(); } else playLogo(); }, 2000);
+    });
+  }
+  playM();
+     // safety net
   function pctColor(v) { return v < 30 ? '#7a7a7a' : v < 70 ? '#ffffff' : '#4849FF'; }
   (function tick() {                                                  // smooth 0 → 100 counter, colour by progress
     shown += (target - shown) * 0.12; if (target - shown < 0.5) shown = target;
     var v = Math.floor(shown);
-    pct.textContent = v + '%'; pct.style.color = pctColor(v); pre.setAttribute('aria-valuenow', v);
+    pct.textContent = v + '%'; pct.style.color = pctColor(v); pct.style.fontSize = (14 + 14 * shown / 100) + 'px'; pre.setAttribute('aria-valuenow', v);
     if (shown < 100) requestAnimationFrame(tick); else { loadDone = true; finish(); }
   })();
   var k = 0;
