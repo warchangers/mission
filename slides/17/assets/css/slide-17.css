@@ -1,0 +1,93 @@
+/* ===== 17 · Illustrative scenario: Poland (Figma 117:3679, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   Slide pixels from Figma. Inside the map panel everything uses panel coordinates (slide x − 909). */
+#poland{background:#000}
+
+.s17-logo{position:absolute;left:100px;top:80px;width:198px;height:35px}
+.s17-left{position:absolute;left:100px;top:226px;width:654px;display:flex;flex-direction:column;gap:54px}
+.s17-label{display:flex;background:var(--blue);padding:10px 15px}
+.s17-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap}
+.s17-title{font-family:var(--key-demi);font-weight:normal;font-size:70px;line-height:1;letter-spacing:-2.1px;color:#fff;height:229.99px}
+
+/* map panel — perspective box (reference: UAV search over 3D terrain); the map is a 3D plane you can rotate */
+.s17-panel{position:absolute;left:909px;top:0;width:1011px;height:1080px;overflow:hidden;background:#0e0f14;perspective:1400px;perspective-origin:50% 30%}   /* perspective here: entrance dive of the whole world */
+.s17-world{position:absolute;inset:0;transform-origin:50% 58%;perspective:1400px;perspective-origin:50% 30%}   /* layers keep DOM order: ground → relief → markings */
+.s17-terrain{position:absolute;left:0;top:0;width:1011px;height:1080px;display:block;pointer-events:none}
+.s17-cam{position:absolute;inset:0;transform-origin:50% 52%;will-change:transform}
+.s17-marks{transform-style:preserve-3d}   /* lets the sensor pins stand up out of the map plane */   /* 3D orientation set by slide-17.js */
+.s17-panel{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.s17-panel *{-webkit-user-select:none;user-select:none;-webkit-user-drag:none}   /* dragging the map never selects its labels */
+.s17-panel.drag{cursor:grabbing}
+.s17-ext{position:absolute;left:-1700px;top:-1700px;width:4411px;height:4480px;background:#28292d}
+.s17-worldmap{position:absolute;left:-1700px;top:-1700px;width:4511px;height:4580px;display:block;pointer-events:none}
+.s17-base,.s17-borders{position:absolute;left:0;top:0;width:1011px;height:1080px;display:block;backface-visibility:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 60px,#000 calc(100% - 60px),transparent),linear-gradient(transparent,#000 60px,#000 calc(100% - 60px),transparent);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 60px,#000 calc(100% - 60px),transparent),linear-gradient(transparent,#000 60px,#000 calc(100% - 60px),transparent);mask-composite:intersect}
+.s17-borders{-webkit-mask-image:linear-gradient(90deg,transparent 44px,#000 56px,#000 calc(100% - 56px),transparent calc(100% - 44px)),linear-gradient(transparent 44px,#000 56px,#000 calc(100% - 56px),transparent calc(100% - 44px));
+  mask-image:linear-gradient(90deg,transparent 44px,#000 56px,#000 calc(100% - 56px),transparent calc(100% - 44px)),linear-gradient(transparent 44px,#000 56px,#000 calc(100% - 56px),transparent calc(100% - 44px))}   /* hand-off to the outer borders without doubled lines */
+.s17-zonew{position:absolute;left:0;top:0;width:1011px;height:1080px}
+.s17-zone,.s17-zfill{position:absolute;left:0;top:0;width:1011px;height:1080px;display:block;overflow:visible}
+.s17-zfill{opacity:.667;will-change:opacity;animation:s17breath 3.6s ease-in-out infinite}
+@keyframes s17breath{0%,100%{opacity:.667}50%{opacity:1}}
+.s17-zsweep{position:absolute;left:453.2px;top:51.3px;width:320px;height:1000px;overflow:hidden}
+.s17-sweep{position:absolute;left:-13.2px;top:-191.3px;width:290px;height:140px;display:block;will-change:transform;
+  background:linear-gradient(rgba(255,122,128,0),rgba(255,122,128,.45) 75%,rgba(255,255,255,.9));animation:s17sweep 5.5s cubic-bezier(.45,0,.55,1) 3s infinite}
+@keyframes s17sweep{0%{transform:translateY(0)}70%,100%{transform:translateY(1120px)}}
+.s17-tint{position:absolute;left:-1700px;top:-1700px;width:4411px;height:4480px;background:rgba(82,82,133,.2);pointer-events:none}
+
+/* grid: white .24 lines, group opacity .6 — same steps as in Figma (≈168 px × 178 px), continued beyond the map */
+.s17-grid{position:absolute;left:-1700px;top:-1700px;width:4411px;height:4480px;opacity:.6;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 37.2px, rgba(255,255,255,.24) 37.2px 38.27px, transparent 38.27px 168.1px),
+    repeating-linear-gradient(180deg, transparent 0 54.3px, rgba(255,255,255,.24) 54.3px 55.37px, transparent 55.37px 178.2px)}
+
+/* links with flowing data (dashes run from [M] outwards) */
+.s17-links{position:absolute;left:0;top:0;width:1011px;height:1080px;display:block;overflow:visible;pointer-events:none}
+.s17-sn .anc,.s17-m .cn4,.s17-wa .cn4{position:absolute;width:0;height:0;pointer-events:none}
+.s17-wa .pl{position:relative}
+.s17-cn{stroke:#5081FF;stroke-opacity:.85;stroke-width:1.67273;stroke-dasharray:6.6909 6.6909;animation:s17flow 1.1s linear infinite}
+.s17-cw{stroke:#fff;stroke-width:2.34183;stroke-dasharray:8.3637 8.3637;animation:s17flowW 1.4s linear infinite}
+@keyframes s17flow{to{stroke-dashoffset:-13.3818}}
+@keyframes s17flowW{to{stroke-dashoffset:-16.7274}}
+
+/* sensors with ping rings on the ground */
+.s17-sn{position:absolute;width:28.023px;height:46.439px}
+.s17-sn{transform-style:preserve-3d}
+.s17-sn .pin{position:absolute;inset:0;transform-origin:50% 100%;transform-style:preserve-3d;will-change:transform}   /* upright, facing the camera (slide-17.js) */
+.s17-sn img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s17-sn .ring{position:absolute;left:50%;top:100%;width:44px;height:16px;margin:-8px 0 0 -22px;border:1.6px solid #DDFF00;border-radius:50%;
+  opacity:0;animation:s17ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes s17ping{0%{transform:scale(.25);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+
+/* labels — stand upright on their baseline in 3D (slide-17.js) */
+.s17-rg,.s17-ct,.s17-rz,.s17-cp,.s17-wa,.s17-m{transform-origin:50% 100%;will-change:transform}
+.s17-rg{position:absolute;font-family:var(--wide-heavy);font-size:26.764px;line-height:1.2;color:#fff;white-space:nowrap}
+.s17-ct{position:absolute;font-family:var(--wide-heavy);font-size:40.257px;line-height:1.2;color:rgba(255,255,255,.26);white-space:nowrap}
+.s17-rz{position:absolute;font-family:var(--key-reg);font-size:26.764px;line-height:1.2;color:#e5484d;white-space:nowrap}
+
+/* Warsaw */
+.s17-wa{position:absolute;width:192.337px;height:121.483px;display:flex;flex-direction:column;align-items:center;gap:13.419px}
+.s17-wa .pl{display:flex;background:var(--blue);padding:10.036px 16.727px}
+.s17-wa .pl span{font-family:var(--wide-heavy);font-size:30.109px;line-height:1;text-transform:uppercase;color:#fff;white-space:nowrap}
+.s17-wa p{width:201.283px;font-family:var(--key-reg);font-size:28.436px;line-height:1;color:rgba(255,255,255,.8);text-align:center;flex:none}
+
+/* [M] Mission Centre with a pulsing target ring underneath */
+.s17-m{position:absolute;width:126.103px;height:58.148px;background:rgba(0,0,0,.6);padding:5.591px 7.828px;box-sizing:border-box}
+.s17-m img{position:relative;display:block;width:110.447px;height:46.966px}
+.s17-mg{position:absolute;width:126.103px;height:58.148px;pointer-events:none}
+.s17-mg .gr{position:absolute;left:50%;top:50%;width:190px;height:70px;margin:-35px 0 0 -95px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%;
+  opacity:0;animation:s17ring 3s ease-out 2.8s infinite;pointer-events:none}
+.s17-mg .gr.g2{animation-delay:4.3s}
+@keyframes s17ring{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+/* compass + legend (flat) */
+.s17-cp{position:absolute;translate:-50% 0;font-family:var(--wide-bold);font-size:20px;line-height:1.2;letter-spacing:1.2px;color:#fff;opacity:.7;text-align:center;white-space:nowrap}
+.s17-legend{position:absolute;left:669px;top:989px;width:316.784px;height:58.091px;background:rgba(0,0,0,.7);padding:17.271px 20.725px;box-sizing:border-box;display:flex;align-items:center;gap:13.817px}
+.s17-legend .ic{position:relative;width:34.542px;height:20.725px;flex:none}
+.s17-legend .ic img{position:absolute;left:11.02px;top:0;width:12.52px;height:20.747px}
+.s17-legend p{font-family:var(--key-reg);font-size:17.271px;line-height:1.2;color:#fff;white-space:nowrap}
+
+@media (prefers-reduced-motion: reduce){
+  .s17-zfill,.s17-sweep,.s17-cn,.s17-cw,.s17-sn .ring,.s17-mg .gr{animation:none}
+  .s17-sweep,.s17-sn .ring,.s17-mg .gr{display:none}
+}
+

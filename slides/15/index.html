@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION — 15 · Mission AI</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/deck.css">
+<link rel="stylesheet" href="assets/css/slide-15.css?v=12">
+</head>
+<body>
+<main class="viewport" id="viewport" aria-roledescription="presentation">
+  <div class="stage" id="stage">
+
+    <!-- ============ 15 · MISSION AI (Figma 117:3174) ============ -->
+    <section class="slide" id="mission-ai" data-slide="mission-ai" aria-label="AI on top of one picture">
+
+      <!-- Background: LiDAR drone flyover video (slowed down ×3, fades in, loops: restarts straight from the beginning).
+           The video is drawn into a canvas so that the area under the cursor can break up into fine particles. -->
+      <div class="s15-bgwrap" data-a="bg">
+        <!-- Point Studio dot scene (client effect) baked from every frame of the original LiDAR video (361 frames, 24 fps, 15.04 s loop) — works from file:// too; same 1920×1080 cover framing, starts on entry -->
+        <div class="s15-dots" id="s15-dots" aria-hidden="true"></div>
+      </div>
+
+      <header class="s15-hdr">
+        <div class="s15-label" data-a="label"><span>Mission AI</span></div>
+        <img class="logo" src="assets/img/logo.svg" alt="MISSION" width="198" height="35" data-a="label">
+      </header>
+
+      <div class="s15-thesis">
+        <h1 class="s15-title" data-a="title">AI on top of one picture.</h1>
+        <p class="s15-sub" data-a="sub">One language for every system —<br>so AI can work across all of them.</p>
+      </div>
+
+      <!-- AI Pilot card in brackets (Figma 117:3186) -->
+      <svg class="s15-br l" data-a="brL" viewBox="0 0 118.595 304.525" width="118.595" height="304.525" aria-hidden="true"><path d="M50.6681 263.487H118.595V304.525H0V0H118.595V41.038H50.6681V263.487Z" fill="#fff"/></svg>
+      <svg class="s15-br r" data-a="brR" viewBox="0 0 118.595 304.525" width="118.595" height="304.525" aria-hidden="true"><path d="M67.9268 263.487H0V304.525H118.595V0H0V41.038H67.9268V263.487Z" fill="#fff"/></svg>
+      <div class="s15-card" data-a="card"></div>
+      <div class="s15-pilot">
+        <span class="s15-tag" data-a="pilot">AI PILOT · NOW IN TESTING</span>
+        <p class="s15-pilot-h" data-a="pilot">An AI drone operator.</p>
+        <p class="s15-pilot-d" data-a="pilot">Launches, scouts and marks targets in Mission OS. The operator approves every critical decision.</p>
+      </div>
+
+      <!-- 4 components (Figma 117:3195) -->
+      <div class="s15-cols">
+        <span class="s15-hl top" data-a="tblH"></span><span class="s15-hl bottom" data-a="tblH"></span>
+        <span class="s15-vl" data-a="tblV" style="left:428.7px"></span>
+        <span class="s15-vl" data-a="tblV" style="left:858.7px"></span>
+        <span class="s15-vl" data-a="tblV" style="left:1288.7px"></span>
+        <div class="s15-col" data-a="col"><p class="n">01</p><p class="t">DATA</p><p class="d">Every signal, one format, stored in your country.</p></div>
+        <div class="s15-col" data-a="col"><p class="n">02</p><p class="t">DASHBOARDS</p><p class="d">The whole picture — on the wall and on the tablet.</p></div>
+        <div class="s15-col" data-a="col"><p class="n">03</p><p class="t">ANALYTICS &amp; FORECASTS</p><p class="d">Gaps, shortages, what comes next.</p></div>
+        <div class="s15-col" data-a="col"><p class="n">04</p><p class="t">AI PILOT</p><p class="d">An AI drone operator.<br>Now in testing.</p></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="controls" aria-label="Slide navigation">
+  <button class="ctl" id="prev" aria-label="Previous slide">← Back</button>
+  <span class="counter" id="counter" aria-live="polite">1 / 1</span>
+  <button class="ctl" id="next" aria-label="Next slide">Next →</button>
+  <button class="ctl" id="fs" aria-label="Full screen (F)">⛶</button>
+</nav>
+
+<script src="assets/js/config.js?v=12"></script>
+<script src="assets/video-dots/video-dots.js"></script>
+<script src="assets/video-dots/scenes/12fe2499-ec77-429f-83f2-b52d50ac261f.js"></script>
+<script src="assets/js/slide-15-dots.js"></script>
+<script src="assets/js/deck.js"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

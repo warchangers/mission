@@ -1,0 +1,96 @@
+/* Cy Grotesk Std (Kobuzan) — loaded from this build (guide 9.3a) */
+@font-face{font-family:"Cy Grotesk Key";src:url("../fonts/CyGroteskStd-KeyRegular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Key";src:url("../fonts/CyGroteskStd-KeyDemi.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Wide";src:url("../fonts/CyGroteskStd-WideBold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+
+/* Figma "26 · First acquisition" (184:4392) — all positions in slide px */
+:root{--key:"Cy Grotesk Key",system-ui,sans-serif;--wide:"Cy Grotesk Wide","Arial Black",sans-serif;--blue:#4849FF;--line:#5E5E5E;--g1:#B2B2B2;--g2:#8C8C8C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{font-family:var(--key);font-weight:400;-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5));background:#000;overflow:hidden}
+.slide{position:absolute;inset:0}
+.wide{font-family:var(--wide);font-weight:800}
+
+/* header */
+.label{position:absolute;left:100px;top:80px;width:387px;height:42px;background:var(--blue);padding:10px 15px}
+.label span{display:block;font-family:var(--wide);font-weight:800;font-size:30px;line-height:22px;letter-spacing:-.02em;text-transform:uppercase;color:#000;white-space:nowrap}
+/* logo: Figma 198×35 at x1622 y83.5; MISSION.json 1920×1080 scaled 0.1295 */
+.logo-box{position:absolute;left:1596.75px;top:30.9px;width:248.6px;height:139.9px;pointer-events:none}
+.logo-anim{position:absolute;inset:0}
+.logo-anim svg{display:block}
+.logo-static{position:absolute;left:25.25px;top:52.6px;width:198px;height:35px;display:none}
+body.no-lottie .logo-anim{display:none}
+body.no-lottie .logo-static{display:block}
+
+/* left column */
+.intro{position:absolute;left:100px;top:172px;width:579px;font-weight:600;font-size:36px;line-height:1;letter-spacing:-.02em}
+.kpis{position:absolute;left:100px;top:365px;width:435px;height:243.3px}
+.kpi-main{position:absolute;left:0;top:0;width:435px}
+.big{display:block;font-family:var(--wide);font-weight:800;font-size:82px;line-height:82px;letter-spacing:-.02em;color:var(--blue)}
+.cap{display:block;margin-top:10px;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--g1);white-space:nowrap}
+.hr{position:absolute;left:0;top:138px;width:435px;height:1.3px;background:var(--line);transform-origin:0 50%}
+.kpi-row{position:absolute;left:0;top:156.3px;width:435px;height:87px}
+.kpi-s{position:absolute;top:0}
+.kpi-rd{left:240.3px}
+.vr{position:absolute;left:189px;top:0;width:1.3px;height:87px;background:var(--line);transform-origin:50% 0}
+.mid{display:block;font-family:var(--wide);font-weight:800;font-size:42px;line-height:42px;letter-spacing:-.02em}
+.sm{display:block;margin-top:10px;font-size:18px;line-height:1.2;letter-spacing:-.02em;color:var(--g1)}
+.front{position:absolute;left:100px;top:633px;width:507px;font-weight:600;font-size:22px;line-height:1.15;letter-spacing:-.03em}
+
+/* product showcase: Figma Stage 196:281 x660 y172 1160×511 (grey in Figma = scene area; black on the slide) */
+.showcase{position:absolute;left:660px;top:172px;width:1160px;height:511px;background:#000}
+.image-zone{position:absolute;inset:0;overflow:hidden;background:#000;z-index:1}
+/* scenes exported at 1160×520 (×2); the stage is 511 high → canvas keeps 520, bottom-aligned, the top 9 px are clipped */
+.scene{position:absolute;left:0;right:0;bottom:0;height:520px;opacity:0;transform:translateX(200%);transition:opacity .45s cubic-bezier(.2,.7,.2,1)}
+.scene.in{transform:none}
+.scene.show{opacity:1}
+/* readability: soft dark gradients under the nav and the big name; mouse passes through to the scene */
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.7) 0,rgba(0,0,0,0) 150px),linear-gradient(0deg,rgba(0,0,0,.75) 0,rgba(0,0,0,0) 170px)}
+.frame-line{position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 1px 0 0 var(--line)}   /* Figma: stroke left only */
+/* nav block at the bottom: Figma 201:543 at x44 y413.57 — "PRODUCTS" label, then 7 cells (y+44) with own widths, progress bar at y+55 */
+.pnav-wrap{position:absolute;left:44px;top:413.57px;width:1096px;height:97.43px;z-index:3;pointer-events:none}
+.pnav-label{position:absolute;left:0;top:0;font-family:var(--wide);font-weight:800;font-size:24px;line-height:24px;color:var(--g2);text-transform:uppercase}
+.pnav{position:absolute;left:0;top:44px;width:1096px;height:53.43px;pointer-events:none}
+.item{all:unset;box-sizing:border-box;position:absolute;top:0;height:53.43px;cursor:pointer;pointer-events:auto}
+.nm{display:block;font-weight:600;font-size:18.42px;line-height:1.1;letter-spacing:-.02em;color:var(--line);white-space:nowrap;transition:color .25s}
+.item:hover .nm{color:var(--g1)}
+.item.on .nm{color:var(--blue)}
+.item:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.seg{position:absolute;left:0;top:55px;width:100%;height:2.76px;background:var(--line);overflow:hidden}
+.seg.done{background:var(--g1)}
+.seg i{position:absolute;inset:0;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+/* big name: Figma 196:294 — Wide Heavy 50, top-left x44 y24; a 2nd line grows DOWN */
+.pname{position:absolute;left:44px;top:24px;width:1084px;z-index:3;pointer-events:none;font-family:var(--wide);font-weight:800;font-size:50px;line-height:1;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;transition:opacity .25s}
+.pname.swap{opacity:0}
+
+/* results */
+.results{position:absolute;left:100px;top:742px;width:1720px;height:268px}
+.res-head{position:absolute;left:0;top:0;height:24px;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.res-head h3{font-family:var(--wide);font-weight:800;font-size:24px;line-height:24px;color:var(--g2)}
+.res-head span{font-size:20px;line-height:20px;color:var(--g2)}
+.res-line{position:absolute;left:0;width:1720px;height:1.3px;background:var(--line);transform-origin:0 50%}
+.res-line.top{top:40px}.res-line.bottom{top:266.7px}
+.total{position:absolute;left:0;top:41.3px;width:502px;height:225.4px}
+.huge{position:absolute;left:0;top:39.2px;font-family:var(--wide);font-weight:800;font-size:104px;line-height:104px;letter-spacing:-.02em;color:var(--blue);white-space:nowrap}
+.tcap{position:absolute;left:0;top:157.2px;font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
+.cats{position:absolute;left:562px;top:41.3px;width:1158px;height:225.4px}
+.row-line{position:absolute;left:0;top:112.05px;width:1158px;height:1.3px;background:var(--line);transform-origin:0 50%}
+.row{display:grid;grid-template-columns:repeat(6,1fr);height:112.05px}
+.row+.row{height:113.35px;padding-top:1.3px}
+.cell{position:relative;box-shadow:inset 1.3px 0 0 var(--line)}
+.num{position:absolute;left:21.3px;top:14px;font-family:var(--wide);font-weight:800;font-size:32px;line-height:32px;letter-spacing:-.02em;white-space:nowrap}
+.lbl{position:absolute;left:21.3px;top:54px;width:155.7px;font-size:18px;line-height:1.15;letter-spacing:-.02em;color:var(--g1)}
+
+/* controls (guide 9.4) */
+.controls{position:fixed;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:10;opacity:.35;transition:opacity .3s}
+.controls:hover,.controls:focus-within,body.show-ui .controls{opacity:1}
+.ctl{font:500 13px/1 system-ui,sans-serif;color:#fff;background:rgba(38,38,38,.85);border:1px solid #404040;padding:9px 12px;cursor:pointer}
+.ctl:hover{background:var(--blue);border-color:var(--blue)}
+.ctl:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ctr{font:600 13px/1 system-ui,sans-serif;color:#B2B2B2;min-width:52px;text-align:center}
+.replay{position:fixed;left:14px;bottom:14px;z-index:10;font:500 12px/1 system-ui;color:#888;background:rgba(20,20,20,.8);border:1px solid #333;padding:8px 10px;cursor:pointer;opacity:.35}
+.replay:hover{opacity:1;color:#fff}
+body.clean .replay{display:none}

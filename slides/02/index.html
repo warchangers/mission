@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION · Our history</title>
+<style>
+/* VOICE: MISSION presentation-site, dark, precise; proof told as before → now
+   IDEA: five projects spin on a ring, one steps forward and opens into its story, the rest turn on a drum
+   PICTURE: Figma Section 2 (1:1098) — 2.0b text + ring, 3–7 story column with tabs, «drum» between cards
+   COLOUR and TYPE: black / white / #B2B2B2 / #8C8C8C / #666 / Mission Blue #4849FF; Cy Grotesk Std
+   LAYOUT: 1920×1080 stage, fields 100; story column x838 y177 982×823; content ends at y1000 */
+@font-face{font-family:"CG Wide Heavy";src:url(fonts/CyGroteskStd-WideHeavy.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Wide Bold";src:url(fonts/CyGroteskStd-WideBold.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Key Demi";src:url(fonts/CyGroteskStd-KeyDemi.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Key Regular";src:url(fonts/CyGroteskStd-KeyRegular.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--blue:#4849FF;--grey:#B2B2B2;--grey2:#8C8C8C;--grey3:#666;--line:#5E5E5E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+.wh{font-family:"CG Wide Heavy",sans-serif;text-transform:uppercase}
+.kd{font-family:"CG Key Demi",sans-serif}
+.kr{font-family:"CG Key Regular",sans-serif}
+.trim{line-height:1;text-box:trim-both cap alphabetic}
+.hide{visibility:hidden}
+
+.header{position:absolute;left:100px;top:80px;width:1720px;height:42px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.label{background:var(--blue);color:#000;font-size:30px;letter-spacing:-.02em;padding:10px 15px;white-space:nowrap}
+@supports not (text-box:trim-both cap alphabetic){.label{line-height:.73em;padding:calc(10px + .1em) 15px calc(10px - .1em)}}
+.logo{width:198px;height:35.4px;display:block}
+.blue{color:var(--blue)}
+.lm{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.li{display:block}
+.p{font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--grey)}
+.p.strong{font-family:"CG Key Demi",sans-serif;font-size:28px;color:#fff}
+.cta{color:#fff;text-decoration:none;cursor:pointer;transition:border-color .25s;display:inline-flex;align-items:center;gap:16px;border:1.3px solid #fff;padding:14px 22px 14px 14px}
+.cta:hover,.cta:focus-visible{border-color:var(--blue);outline:none}
+.cta img.qr{width:56px;height:56px;display:block;background:#fff;padding:3px}
+.cta img.play{width:18px;height:20px;display:block}
+.cta span{font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+
+/* ---------- 2.0b: текст + кільце ---------- */
+#intro{position:absolute;left:100px;top:172px;width:1720px;height:267px}
+#intro .hl{position:absolute;left:0;top:0;width:760px;font-size:80px;line-height:1;letter-spacing:-.02em}
+#intro .cta{position:absolute;left:0;top:180px}
+#intro .body{position:absolute;left:840px;top:0;width:880px;display:flex;flex-direction:column;gap:16px}
+#ringScene{position:absolute;left:0;top:418px;width:1920px;height:620px;perspective:1600px;perspective-origin:960px 310px;pointer-events:none}
+#ring{position:absolute;left:790px;top:54.5px;width:340px;height:511px;transform-style:preserve-3d}
+.tileR{position:absolute;left:0;top:0;width:340px;height:511px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.idx{position:absolute;left:0;top:0;width:340px;height:25px;display:flex;align-items:center;gap:12px}
+.idx b{font:18px/1 "CG Wide Heavy",sans-serif;color:var(--grey);font-weight:normal}
+.idx i{flex:1;border-top:1.3px dotted var(--line)}
+.card{position:absolute;left:0;top:41px;width:340px;height:470px;background:#000;border:1.3px solid var(--line);overflow:hidden}
+.card img{position:absolute;display:block;max-width:none}
+.card .nm{position:absolute;left:29.3px;top:29.3px;width:228.4px;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.card .nm.full{width:281.4px}
+.card .yr{position:absolute;right:29.3px;top:29.3px;font-size:20px;line-height:1;color:var(--grey2)}
+
+/* ---------- 3–7: історія + колонка ---------- */
+#story{position:absolute;left:100px;top:177px;width:688px;height:823px}
+#story .hl{position:absolute;left:0;top:0;width:688px;font-size:110px;line-height:1;letter-spacing:-.02em}
+#story .bc{position:absolute;left:0;top:378px;width:688px;display:flex;flex-direction:column;gap:32px;align-items:flex-start}
+#story .body{display:flex;flex-direction:column;gap:16px}
+#col{position:absolute;left:838px;top:177px;width:982px;height:823px}
+#col .ln{position:absolute;background:var(--line)}
+#col .lnL{left:0;top:0;width:1.3px;height:100%;transform-origin:top}
+#col .lnB{left:0;bottom:0;height:1.3px;width:100%;transform-origin:left}
+/* таймлайн автоплею: синє заповнення поверх сірої нижньої лінії колонки */
+#tl{position:absolute;left:0;bottom:0;width:100%;height:1.3px;background:var(--blue);transform-origin:left;transform:scaleX(0);opacity:0;pointer-events:none;z-index:2}
+.flat{position:absolute;inset:0}
+.flat .ph{position:absolute;display:block;max-width:none;pointer-events:none}
+.content{position:absolute;left:51.3px;top:133px;width:760px;display:flex;flex-direction:column;gap:35px;align-items:flex-start}
+.title{display:flex;flex-direction:column;gap:8px}
+.title .n{font-size:44px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.title .y{font-size:24px;line-height:1;letter-spacing:-.02em;color:var(--grey2)}
+.stats{display:flex;flex-direction:column;gap:5px}
+.bn{display:flex;gap:56px;align-items:flex-end}
+.bn > div{display:flex;flex-direction:column;gap:10px}
+.cap{font-size:22px;line-height:1;letter-spacing:-.02em;color:var(--grey2)}
+.val{font-size:112px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.val.b{color:var(--grey3)} .val.n{color:var(--blue);font-variant-numeric:tabular-nums}
+.desc{font-size:28px;line-height:1.1;letter-spacing:-.02em;color:var(--grey);white-space:nowrap}
+.prod{display:flex;gap:12px;align-items:baseline;margin-top:25px}
+.prod .pv{font-size:44px;line-height:1;letter-spacing:-.02em}
+.prod .pc{font-size:28px;line-height:1;color:var(--grey)}
+#tabs{position:absolute;left:51.3px;top:0;width:931px;height:72px;display:flex;z-index:3}
+.tab{flex:none;border-top:1.3px solid var(--line);padding:15px 16px 0 18px;display:flex;flex-direction:column;gap:10px;white-space:nowrap}
+.tab .no{font:16px/1 "CG Wide Heavy",sans-serif;letter-spacing:-.02em;color:var(--grey3);transition:color .45s}
+.tab .tn{font:18px/1 "CG Key Demi",sans-serif;letter-spacing:-.03em;color:var(--grey2);transition:color .45s}
+.tab.on .no{color:var(--blue)} .tab.on .tn{color:#fff}
+.tab:hover .tn{color:#fff}
+#ind{position:absolute;left:0;top:0;height:4px;background:var(--blue);z-index:4;transform-origin:left}
+#tabs.nolines .tab{border-top-color:transparent}
+#tabs.nolines #ind{visibility:hidden}
+/* барабан */
+#drum{position:absolute;left:0;top:0;width:982px;height:823px;overflow:hidden;perspective:1600px;perspective-origin:491px 411.5px;display:none}
+#drumZ,#drumR{position:absolute;left:0;top:0;width:982px;height:823px;transform-style:preserve-3d}
+.face{position:absolute;left:0;top:0;width:982px;height:823px;background:#000;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face::after{content:"";position:absolute;inset:0;border:1.3px solid var(--line);pointer-events:none}
+.face .ph{position:absolute;display:block;max-width:none}
+/* розростання картки */
+#exp{position:absolute;display:none;z-index:2}
+#exp .ph{position:absolute;display:block;max-width:none}
+#exp .clip{position:absolute;inset:0}
+#exp .e{position:absolute;background:var(--line)}
+#exp .eT{left:0;right:0;top:0;height:1.3px}
+#exp .eR{right:0;top:0;width:1.3px;height:100%;transform-origin:bottom}
+#exp .eB{left:0;bottom:0;width:100%;height:1.3px}
+#exp .eL{left:0;top:0;width:1.3px;height:100%}
+#exp .nm{position:absolute;left:29.3px;top:29.3px;width:228.4px;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+#exp .nm.full{width:281.4px}
+#exp .yr{position:absolute;right:29.3px;top:29.3px;font-size:20px;line-height:1;color:var(--grey2)}
+#exp .cardTitle{position:absolute;left:0;top:0;width:340px;height:470px;transform-origin:0 0}
+/* панель перегляду (гайд §9.4) */
+.panel{position:fixed;right:24px;bottom:20px;display:flex;align-items:center;gap:8px;z-index:20;opacity:.35;transition:opacity .25s}
+.panel:hover,.panel:focus-within,.panel.awake{opacity:1}
+.panel button{font:16px/1 "CG Key Regular",sans-serif;color:#fff;background:rgba(0,0,0,.6);border:1.3px solid var(--line);height:40px;padding:0 14px;cursor:pointer}
+.panel button:hover,.panel button:focus-visible{border-color:var(--blue);outline:none}
+.panel button:disabled{opacity:.35;cursor:default}
+.panel .sq{width:40px;padding:0;font-size:18px;text-align:center}
+.panel .count{min-width:56px;text-align:center;font:16px/1 "CG Key Regular",sans-serif;color:var(--grey)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (prefers-reduced-motion: reduce){.tab .no,.tab .tn{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="header"><span class="label wh trim" id="lab">Our history</span><svg class="logo" id="logo" viewBox="0 0 198 36" aria-label="MISSION" role="img"><path fill="#fff" d="M157.709 9.37921L165.527 23.7085V9.37921H171.015V25.6078H161.03L153.213 11.2784V25.6078H147.724V9.37921H157.709ZM140.137 17.4948C140.137 13.9463 137.694 12.2789 132.504 12.2789C127.313 12.2789 124.87 13.9489 124.87 17.4948C124.87 21.0407 127.313 22.7107 132.504 22.7107C137.694 22.7107 140.137 21.0407 140.137 17.4948ZM118.669 17.5886C118.669 11.9767 123.766 9.03268 132.69 9.03268C141.614 9.03268 146.341 11.9767 146.341 17.401C146.341 22.8253 141.244 25.9569 132.32 25.9569C123.396 25.9569 118.669 23.0129 118.669 17.5886ZM117.285 9.37921V25.6078H111.797V9.37921H117.285ZM88.0011 13.9932C88.0011 10.562 91.9217 9.03268 98.817 9.03268C107.257 9.03268 109.885 10.8877 110.025 14.7358L104.306 15.3845C104.075 12.3466 102.184 12.2789 98.9782 12.2789C94.827 12.2789 93.72 12.5577 93.72 14.0636C93.72 15.0849 94.2745 15.7336 97.895 15.9889L100.546 16.1739C107.532 16.6611 110.462 17.5417 110.462 20.7645C110.462 24.3572 106.772 25.9569 99.1851 25.9569C91.1603 25.9569 87.7943 24.24 87.7473 20.1835L93.5132 19.7197C93.5363 22.4553 95.5653 22.7107 98.7237 22.7107C103.383 22.7107 104.697 22.4553 104.697 20.926C104.697 19.9047 104.098 19.2794 100.108 19.0007L97.48 18.8157C91.2766 18.3754 88.0039 17.3775 88.0039 13.9932H88.0011ZM64.4806 13.9932C64.4806 10.562 68.4012 9.03268 75.2965 9.03268C83.7363 9.03268 86.3641 10.8877 86.5035 14.7358L80.7847 15.3845C80.554 12.3466 78.6625 12.2789 75.4571 12.2789C71.3059 12.2789 70.1995 12.5577 70.1995 14.0636C70.1995 15.0849 70.754 15.7336 74.3738 15.9889L77.0247 16.1739C84.0112 16.6611 86.9417 17.5417 86.9417 20.7645C86.9417 24.3572 83.2519 25.9569 75.6646 25.9569C67.6394 25.9569 64.2734 24.24 64.2267 20.1835L69.992 19.7197C70.0158 22.4553 72.0448 22.7107 75.2033 22.7107C79.862 22.7107 81.1759 22.4553 81.1759 20.926C81.1759 19.9047 80.5778 19.2794 76.5872 19.0007L73.9595 18.8157C67.756 18.3754 64.4832 17.3775 64.4832 13.9932H64.4806ZM62.913 9.37921V25.6078H57.4247V9.37921H62.913ZM36.902 9.37921L41.0065 21.5278L45.1111 9.37921H54.8878V25.6078H49.3996V11.2784L44.5565 25.6078H37.3166L32.4736 11.2784V25.6078H26.9853V9.37921H36.902ZM11.5311 25.6104H26.9879V35H0V0H26.9853V9.38962H11.5285V25.6104H11.5311ZM171.015 0V9.38962H186.472V25.6104H171.015V35H198V0H171.015Z"/></svg></div>
+  <div id="intro">
+    <h1 class="hl wh"><span class="lm"><span class="li">We hacked</span></span><span class="lm"><span class="li blue">the war</span></span></h1>
+    <a class="cta" href="https://curly.click/r/p5024" target="_blank" rel="noopener noreferrer"><img class="qr" src="img/qr.svg?v=1559" alt="QR code: Watch We hacked the war"><img class="play" src="img/play.svg" alt=""><span class="kd">Watch: We hacked the war</span></a>
+    <div class="body"><p class="p kr">When Russia launched its full-scale invasion in 2022, our team saw how drones could protect Ukrainians against the world's second-most powerful military.</p><p class="p kr">We launched the Army of Drones and created the conditions for defense startups to build EW systems, missiles, ground robots and more.</p><p class="p strong">We drove a technological revolution. Today, Ukraine is the world's defense tech capital.</p></div>
+  </div>
+  <div id="ringScene" aria-hidden="true"><div id="ring"></div></div>
+  <div id="story" class="hide">
+    <h2 class="hl wh"><span class="lm"><span class="li">We</span></span><span class="lm"><span class="li">hacked</span></span><span class="lm"><span class="li blue">the war</span></span></h2>
+    <div class="bc"><div class="body"><p class="p kr">When Russia launched its full-scale invasion in 2022, our team saw how drones could protect Ukrainians against the world's second-most powerful military.</p><p class="p kr">We launched the Army of Drones and created the conditions for defense startups to build EW systems, missiles, ground robots and more.</p><p class="p strong">We drove a technological revolution. Today, Ukraine is the world's defense tech capital.</p></div><a class="cta" href="https://curly.click/r/p5024" target="_blank" rel="noopener noreferrer"><img class="qr" src="img/qr.svg?v=1559" alt="QR code: Watch We hacked the war"><img class="play" src="img/play.svg" alt=""><span class="kd">Watch: We hacked the war</span></a></div>
+  </div>
+  <div id="col" class="hide">
+    <div class="flat" id="flat"></div>
+    <div id="drum"><div id="drumZ"><div id="drumR"></div></div></div>
+    <i class="ln lnL"></i><i class="ln lnB"></i><i id="tl"></i>
+    <div id="tabs" role="tablist"></div>
+  </div>
+  <div id="exp"></div>
+</div>
+<nav class="panel" id="panel" aria-label="Slide navigation">
+  <button class="sq" id="replay" aria-label="Replay" title="Ще раз">↺</button>
+  <button id="back" aria-label="Back" disabled>← Back</button>
+  <span class="count" id="count" aria-live="polite">1 / 6</span>
+  <button id="next" aria-label="Next">Next →</button>
+  <button class="sq" id="fs" aria-label="Full Screen" title="Full Screen (F)">⛶</button>
+</nav>
+<script src="deck.js?v=1567"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

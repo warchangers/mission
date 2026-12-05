@@ -1,0 +1,26 @@
+/* ===== 18 · Capabilities (Figma 117:3381, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+#capabilities{background:#000}
+
+.s18-br{position:absolute;top:35px;width:165px;height:1010.01px;display:block}
+.s18-br.l{left:35px}
+.s18-br.r{left:1720px}
+
+.s18-head{position:absolute;left:144px;top:128px;display:flex;flex-direction:column;gap:16px;white-space:nowrap}
+.s18-title{font-family:var(--key-demi);font-weight:normal;font-size:50px;line-height:1;letter-spacing:-1.5px;color:#fff}
+.s18-sub{font-family:var(--key-reg);font-size:32px;line-height:1.1;letter-spacing:-.64px;color:var(--g2)}
+.s18-label{position:absolute;left:1488px;top:128px;display:flex;background:var(--blue);padding:10px 15px}
+.s18-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap}
+
+.s18-net{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none}
+.s18-m{position:absolute;left:863.149px;top:567.166px;width:197.851px;height:84.133px;display:block;transform-origin:50% 50%}
+
+/* text blocks: title 30 + list 24, gap 19 / 7 */
+.s18-blk{position:absolute;display:flex;flex-direction:column;gap:19px;align-items:flex-start;will-change:translate}
+.s18-blk .h{font-family:var(--key-demi);font-size:30px;line-height:1;letter-spacing:-.6px;color:#fff;white-space:nowrap}
+.s18-blk .lst{display:flex;flex-direction:column;gap:7px;background:rgba(0,0,0,.6)}
+.s18-blk .it{display:flex;align-items:center;gap:14px}
+.s18-blk .it span{font-family:var(--key-reg);font-size:24px;line-height:1.1;letter-spacing:-.48px;color:var(--g2);white-space:nowrap}
+.s18-blk .bd{display:block;flex:none}
+.s18-blk.drones .it{width:370px}
+.s18-blk.drones .it span{flex:1}

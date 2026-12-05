@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION · The threat</title>
+<style>
+/* VOICE: MISSION presentation-site, dark, precise; the scale of the threat, felt on a real map
+   IDEA: a living globe of 2025 conflicts that turns to each region as its number is read
+   PICTURE: Figma 1:2384 — 3D globe (UCDP GED 2025 hotspots), headline, three region tiles
+   COLOUR and TYPE: black / white / #B2B2B2 / #666 / Mission Blue #4849FF; Cy Grotesk Std
+   LAYOUT: 1920×1080 stage, fields 100; tiles 560 wide, bottom edge at y1000 */
+@font-face{font-family:"CG Wide Heavy";src:url(fonts/CyGroteskStd-WideHeavy.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Wide Bold";src:url(fonts/CyGroteskStd-WideBold.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Key Demi";src:url(fonts/CyGroteskStd-KeyDemi.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Key Regular";src:url(fonts/CyGroteskStd-KeyRegular.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--blue:#4849FF;--grey:#B2B2B2;--grey2:#8C8C8C;--line:#5E5E5E;--io:cubic-bezier(.65,0,.35,1);--soft:cubic-bezier(.33,1,.68,1);--exit:cubic-bezier(.55,0,1,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+#gl{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block}
+.wh{font-family:"CG Wide Heavy",sans-serif;text-transform:uppercase}
+.wb{font-family:"CG Wide Bold",sans-serif;text-transform:uppercase}
+.kd{font-family:"CG Key Demi",sans-serif}
+.kr{font-family:"CG Key Regular",sans-serif}
+.trim{line-height:1;text-box:trim-both cap alphabetic}
+
+.header{position:absolute;left:100px;top:80px;width:1720px;height:42px;display:flex;justify-content:space-between;align-items:center}
+.label{background:var(--blue);color:#000;font-size:30px;letter-spacing:-.02em;padding:10px 15px;white-space:nowrap}
+@supports not (text-box:trim-both cap alphabetic){.label{line-height:.73em;padding:calc(10px + .1em) 15px calc(10px - .1em)}}
+.logo{width:198px;height:35.4px;display:block}
+
+.headline{position:absolute;left:100px;top:200px;width:1429px;font-size:130px;line-height:1;letter-spacing:-.02em;
+  text-shadow:0 6px 16px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.85),0 0 90px rgba(0,0,0,.7)}
+.lm{display:block;overflow:hidden;padding:0 60px .16em;margin:0 -60px -.16em}
+.li{display:block}
+
+/* плашки: активна top 541 / h 459, згорнута top 735 / h 265 (низ завжди 1000) */
+.tile{position:absolute;top:735px;width:560px;height:265px;background:rgba(0,0,0,.6);overflow:hidden;
+  transition:top .7s var(--io),height .7s var(--io),background .5s var(--io)}
+.tile.on{top:541px;height:459px;background:rgba(0,0,0,.72);cursor:default}
+.tile:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bar{position:absolute;left:0;top:0;width:100%;height:1.3px;background:var(--line);transform-origin:left}
+.prog{position:absolute;left:0;top:0;width:100%;height:3px;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.cnt{position:absolute;left:30px;top:56px;width:485.8px;display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+.tag{display:block;background:var(--blue);color:#000;font-size:20px;padding:10px;white-space:nowrap}
+@supports not (text-box:trim-both cap alphabetic){.tag{line-height:.73em;padding:calc(10px + .1em) 10px calc(10px - .1em)}}
+.grp{display:flex;flex-direction:column;gap:20px;width:100%;transition:transform .7s var(--io),opacity .7s var(--io)}
+.nb{display:flex;flex-direction:column;gap:25px}
+.num{display:block;font-size:100px;letter-spacing:-.02em;white-space:nowrap}
+.lead{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+.body{display:block;font-size:22px;line-height:1.3;letter-spacing:-.02em;color:var(--grey)}
+.src{position:absolute;left:30px;top:410px;font-size:16px;line-height:1.2;color:#666;white-space:nowrap}
+/* згорнута: лишаються число + опис (−79 px, 45%), решта ховається з розгоном */
+.tile:not(.on) .grp{transform:translateY(-79px);opacity:.45}
+.tile:not(.on):hover .grp{opacity:.75}
+.tile .x{opacity:0;transform:translateY(-16px);filter:blur(4px);transition:opacity .2s var(--exit),transform .2s var(--exit),filter .2s var(--exit)}
+.tile.on .x{opacity:1;transform:none;filter:blur(0);transition:opacity .48s var(--soft),transform .48s var(--soft),filter .48s var(--soft)}
+.tile.on .tag{transition-delay:.34s}
+.tile.on .body{transition-delay:.46s}
+.tile.on .src{transition-delay:.56s}
+.tile:not(.on) .body{transform:translateY(-95px)}
+.tile.on .body{transform:none}
+
+/* панель перегляду (гайд §9.4) */
+.panel{position:fixed;right:24px;bottom:20px;display:flex;align-items:center;gap:8px;z-index:20;opacity:.35;transition:opacity .25s}
+.panel:hover,.panel:focus-within,.panel.awake{opacity:1}
+.panel button{font:16px/1 "CG Key Regular",sans-serif;color:#fff;background:rgba(0,0,0,.6);border:1.3px solid var(--line);height:40px;padding:0 14px;cursor:pointer}
+.panel button:hover,.panel button:focus-visible{border-color:var(--blue);outline:none}
+.panel button:disabled{opacity:.35;cursor:default}
+.panel .sq{width:40px;padding:0;font-size:18px;text-align:center}
+.panel .count{min-width:56px;text-align:center;font:16px/1 "CG Key Regular",sans-serif;color:var(--grey)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion: reduce){.tile,.grp,.tile .x{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="gl" width="1920" height="1080" aria-label="3D globe with 2025 conflict hotspots (UCDP GED)"></canvas>
+  <div class="header">
+    <span class="label wh trim" id="lab">The threat</span>
+    <svg class="logo" id="logo" viewBox="0 0 198 36" aria-label="MISSION" role="img"><path fill="#fff" d="M157.709 9.37921L165.527 23.7085V9.37921H171.015V25.6078H161.03L153.213 11.2784V25.6078H147.724V9.37921H157.709ZM140.137 17.4948C140.137 13.9463 137.694 12.2789 132.504 12.2789C127.313 12.2789 124.87 13.9489 124.87 17.4948C124.87 21.0407 127.313 22.7107 132.504 22.7107C137.694 22.7107 140.137 21.0407 140.137 17.4948ZM118.669 17.5886C118.669 11.9767 123.766 9.03268 132.69 9.03268C141.614 9.03268 146.341 11.9767 146.341 17.401C146.341 22.8253 141.244 25.9569 132.32 25.9569C123.396 25.9569 118.669 23.0129 118.669 17.5886ZM117.285 9.37921V25.6078H111.797V9.37921H117.285ZM88.0011 13.9932C88.0011 10.562 91.9217 9.03268 98.817 9.03268C107.257 9.03268 109.885 10.8877 110.025 14.7358L104.306 15.3845C104.075 12.3466 102.184 12.2789 98.9782 12.2789C94.827 12.2789 93.72 12.5577 93.72 14.0636C93.72 15.0849 94.2745 15.7336 97.895 15.9889L100.546 16.1739C107.532 16.6611 110.462 17.5417 110.462 20.7645C110.462 24.3572 106.772 25.9569 99.1851 25.9569C91.1603 25.9569 87.7943 24.24 87.7473 20.1835L93.5132 19.7197C93.5363 22.4553 95.5653 22.7107 98.7237 22.7107C103.383 22.7107 104.697 22.4553 104.697 20.926C104.697 19.9047 104.098 19.2794 100.108 19.0007L97.48 18.8157C91.2766 18.3754 88.0039 17.3775 88.0039 13.9932H88.0011ZM64.4806 13.9932C64.4806 10.562 68.4012 9.03268 75.2965 9.03268C83.7363 9.03268 86.3641 10.8877 86.5035 14.7358L80.7847 15.3845C80.554 12.3466 78.6625 12.2789 75.4571 12.2789C71.3059 12.2789 70.1995 12.5577 70.1995 14.0636C70.1995 15.0849 70.754 15.7336 74.3738 15.9889L77.0247 16.1739C84.0112 16.6611 86.9417 17.5417 86.9417 20.7645C86.9417 24.3572 83.2519 25.9569 75.6646 25.9569C67.6394 25.9569 64.2734 24.24 64.2267 20.1835L69.992 19.7197C70.0158 22.4553 72.0448 22.7107 75.2033 22.7107C79.862 22.7107 81.1759 22.4553 81.1759 20.926C81.1759 19.9047 80.5778 19.2794 76.5872 19.0007L73.9595 18.8157C67.756 18.3754 64.4832 17.3775 64.4832 13.9932H64.4806ZM62.913 9.37921V25.6078H57.4247V9.37921H62.913ZM36.902 9.37921L41.0065 21.5278L45.1111 9.37921H54.8878V25.6078H49.3996V11.2784L44.5565 25.6078H37.3166L32.4736 11.2784V25.6078H26.9853V9.37921H36.902ZM11.5311 25.6104H26.9879V35H0V0H26.9853V9.38962H11.5285V25.6104H11.5311ZM171.015 0V9.38962H186.472V25.6104H171.015V35H198V0H171.015Z"/></svg>
+  </div>
+  <h1 class="headline wh" id="headline"><span class="lm"><span class="li">No one is</span></span><span class="lm"><span class="li">protected</span></span></h1>
+    <button class="tile" data-k="w" aria-pressed="false" aria-label="WORLD" style="left:100px">
+      <i class="bar"></i><i class="prog"></i>
+      <span class="cnt">
+        <span class="tag wb trim x">WORLD</span>
+        <span class="grp">
+          <span class="nb"><span class="num wh trim">65</span><span class="lead kd">conflicts involving states in 2025 — a record since 1946.</span></span>
+          <span class="body kr x">13 of them are wars.</span>
+        </span>
+      </span>
+      <span class="src kr x">(UCDP, June 2026)</span>
+    </button>
+    <button class="tile" data-k="e" aria-pressed="false" aria-label="EUROPE" style="left:680px">
+      <i class="bar"></i><i class="prog"></i>
+      <span class="cnt">
+        <span class="tag wb trim x">EUROPE</span>
+        <span class="grp">
+          <span class="nb"><span class="num wh trim">1,000+</span><span class="lead kd">suspicious drone flights over Germany alone in 2025.</span></span>
+          <span class="body kr x">Over military bases, airports and defense plants. Drone disruptions at European airports up 4× since January 2024.</span>
+        </span>
+      </span>
+      <span class="src kr x">(German BKA; Euronews)</span>
+    </button>
+    <button class="tile" data-k="m" aria-pressed="false" aria-label="MIDDLE EAST" style="left:1260px">
+      <i class="bar"></i><i class="prog"></i>
+      <span class="cnt">
+        <span class="tag wb trim x">MIDDLE EAST</span>
+        <span class="grp">
+          <span class="nb"><span class="num wh trim">&gt;50%</span><span class="lead kd">of Iraqi Kurdistan's oil output knocked out by drones in four days.</span></span>
+          <span class="body kr x">About 140–150k of ~280k barrels per day. Critical infrastructure is now a frontline.</span>
+        </span>
+      </span>
+      <span class="src kr x">(Reuters, July 2025)</span>
+    </button>
+</div>
+<nav class="panel" id="panel" aria-label="Slide navigation">
+  <button class="sq" id="replay" aria-label="Replay" title="Ще раз">↺</button>
+  <button id="back" aria-label="Back" disabled>← Back</button>
+  <span class="count" aria-live="polite">1 / 1</span>
+  <button id="next" aria-label="Next">Next →</button>
+  <button class="sq" id="fs" aria-label="Full Screen" title="Full Screen (F)">⛶</button>
+</nav>
+<script src="deck.js"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

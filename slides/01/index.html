@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>MISSION DEFENSE PARTNERS — 01 Cover</title>
+<link rel="stylesheet" href="assets/css/cover.css">
+</head>
+<body>
+<main class="viewport" id="viewport">
+  <div class="stage" id="stage">
+
+    <!-- 01 · Cover (Figma 136:3550). Slide ID: cover -->
+    <section class="slide is-active" id="cover" data-slide="cover" aria-label="Mission Defense Partners">
+
+      <!-- live 3D globe (replaces the Figma map placeholder) -->
+      <div class="globe-host" id="globeHost" aria-hidden="true"><div class="markers"></div></div>
+
+      <!-- intro sign [M] — morphs, then fades out -->
+      <div class="sign" id="sign" aria-hidden="true"></div>
+
+      <div class="logo-anim" id="logoAnim" role="img" aria-label="MISSION"></div>
+      <img class="logo-static" src="assets/img/logo-mission.svg" alt="MISSION" width="291" height="52">
+
+      <div class="head">
+        <p class="eyebrow" data-in="eyebrow">DEFENSE ECOSYSTEM</p>
+        <h1 class="title" data-in="title">MISSION DEFENSE<br>PARTNERS</h1>
+      </div>
+
+      <div class="grid">
+        <span class="line top" data-in="gridH"></span><span class="line bottom" data-in="gridH"></span>
+        <div class="cell c1">
+          <span class="tag white" data-in="tag">Our mission</span>
+          <p class="t-lead" data-in="text">Prevent wars by preparing today for tomorrow's threats.</p>
+        </div>
+        <div class="cell c2">
+          <span class="vline" data-in="gridV"></span>
+          <span class="tag" data-in="tag">FOR UKRAINE</span>
+          <p class="t-body" data-in="text">A decisive technological edge.</p>
+        </div>
+        <div class="cell c3">
+          <span class="vline" data-in="gridV"></span>
+          <span class="tag" data-in="tag">FOR OUR ALLIES</span>
+          <p class="t-body" data-in="text">The first drone war's experience — turned into sovereign defense.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="controls" aria-label="Slide navigation">
+  <button class="ctl" id="prev" disabled aria-label="Previous slide">&#8592; Back</button>
+  <span class="counter" aria-live="polite">1 / 1</span>
+  <button class="ctl" id="next" aria-label="Next slide">Next &#8594;</button>
+  <button class="ctl" id="fs" aria-label="Fullscreen (F)">&#x26F6;</button>
+</nav>
+<button class="replay" id="replay" title="Replay intro (R)">↻ intro</button>
+
+<script src="vendor/lottie/lottie_svg.min.js"></script>
+<script src="assets/anim/M.js"></script>
+<script src="assets/anim/MISSION.js"></script>
+<script src="assets/js/cover.bundle.js"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* MISSION · Revenue streams · сцена 1920×1080 */
+@font-face{font-family:"Cy Grotesk Std";font-weight:900;font-style:normal;font-display:swap;
+  src:url("../fonts/CyGroteskStd-WideHeavy.woff2") format("woff2")}
+@font-face{font-family:"Cy Grotesk Key";font-weight:600;font-style:normal;font-display:swap;
+  src:url("../fonts/CyGroteskStd-KeyDemi.woff2") format("woff2")}
+@font-face{font-family:"Cy Grotesk Key";font-weight:400;font-style:normal;font-display:swap;
+  src:url("../fonts/CyGroteskStd-KeyRegular.woff2") format("woff2")}
+
+:root{
+  --blue:#4849FF; --grey:#B2B2B2; --grey-n:#8C8C8C; --line:#5E5E5E;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --wide:"Cy Grotesk Std","Arial Black","Helvetica Neue",Arial,sans-serif;
+  --key:"Cy Grotesk Key","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:var(--key);color:#fff;-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0;background:#000;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;transform:translate(-50%,-50%) scale(var(--scale,1));background:#000;overflow:hidden}
+.slide{position:absolute;inset:0;background:#000;overflow:hidden}
+
+/* ---------- Вступний заголовок ---------- */
+.intro-title{position:absolute;left:407px;top:423.5px;width:1105px;height:260px;margin:0;text-align:center;
+  font:900 130px/1 var(--wide);letter-spacing:-.02em;color:#fff;text-transform:uppercase;opacity:0;pointer-events:none}
+.intro-title .blue{color:var(--blue)}
+
+/* ---------- Основний інтерфейс ---------- */
+.rv{opacity:0;transform:translateY(24px)}
+.slide.ui-on .rv{opacity:1;transform:none;
+  transition:opacity 600ms var(--ease) var(--d,0ms),transform 600ms var(--ease) var(--d,0ms),height .5s var(--ease),padding-top .5s var(--ease)}
+.header{z-index:2;position:absolute;left:100px;top:80px;width:1720px;height:42px;display:flex;justify-content:space-between;align-items:center}
+.label{background:var(--blue);height:42px;padding:0 15px;display:flex;align-items:center;color:#000}
+.label span{font:900 30px/1 var(--wide);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+/* як у Figma: текст обрізано по капітелі (cap → alphabetic), висота 22, відступи 10/15 — рівно по центру плашки 42 px */
+@supports (text-box:trim-both cap alphabetic){
+  .label{height:auto;padding:10px 15px;align-items:flex-start}
+  .label span{display:block;text-box:trim-both cap alphabetic}
+}
+.logo{display:block;width:198px;height:35px}
+.headline{z-index:2;position:absolute;left:100px;top:172px;width:660px;font:900 106px/1 var(--wide);letter-spacing:-.02em;color:#fff}
+
+.streams{z-index:2;position:absolute;left:840px;top:172px;width:980px;height:828px;display:flex;flex-direction:column;align-items:stretch}
+.streams::before{content:"";position:absolute;left:0;right:0;top:0;height:1.3px;background:var(--line);
+  transform:scaleX(0);transform-origin:0 50%}
+.slide.ui-on .streams::before{transform:none;transition:transform 700ms var(--ease) 250ms}
+
+.row{position:relative;flex:none;display:flex;gap:32px;clip-path:inset(-3px 0 0 0);outline:none;margin-top:0}
+.row:first-child{margin-top:1.3px}
+.row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.3px;background:var(--line);
+  transform:scaleX(0);transform-origin:0 50%}
+.row:last-child::after{display:none}
+.slide.ui-on .row::after{transform:none;transition:transform 700ms var(--ease) calc(var(--d,0ms) + 100ms)}
+.row[data-s="closed"]{height:115.3px;padding-top:40px}
+.row[data-s="open"]{height:191.3px;padding-top:40px}
+.row[data-s="final"]{height:206.7px;padding-top:28px}
+.row:last-child[data-s="closed"]{height:114px}
+.row:last-child[data-s="open"]{height:190px}
+.row:last-child[data-s="final"]{height:205.7px}
+.row:focus-visible{box-shadow:inset 0 0 0 2px var(--blue)}
+
+.num{flex:none;width:44px;padding-top:8px}
+.num span{transition:color .3s var(--ease);display:inline-block;padding:4px 8px 4px 4px;margin:-4px -8px -4px -4px;font:900 20px/1 var(--wide);color:var(--grey-n);white-space:nowrap;
+  text-box:trim-both cap alphabetic}
+.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.txt h3{font:600 32px/1.05 var(--key);letter-spacing:-.03em;color:#fff;font-weight:600;transition:color .3s var(--ease)}
+.txt p{font:400 26px/1.2 var(--key);letter-spacing:-.02em;color:var(--grey);
+  opacity:0;transition:opacity .25s var(--ease)}
+.row[data-s="open"] .txt p,.row[data-s="final"] .txt p{opacity:1;transition:opacity .45s var(--ease) .12s}
+
+/* ---------- Зони наведення (нерухомі) ---------- */
+.zones{position:absolute;left:840px;top:172px;width:980px;height:828px;display:flex;flex-direction:column;z-index:5;pointer-events:none}
+.slide.interactive .zones{pointer-events:auto}
+
+/* ---------- Медіаблок: лише ролики ---------- */
+.media{position:absolute;inset:0;pointer-events:none;z-index:0}
+.media video{position:absolute;display:block;background:#000;object-fit:contain;aspect-ratio:16/9;height:auto;
+  opacity:0;visibility:hidden;z-index:1;transition:opacity .28s cubic-bezier(.45,0,.25,1),visibility 0s linear .28s}
+/* вхідний ролик: прозорість 0→1 + масштаб .98→1; вихідний лише згасає (без стрибка розміру) */
+.media video.on{opacity:1;visibility:visible;z-index:2;transition:none;animation:vin .28s cubic-bezier(.45,0,.25,1) both}
+@keyframes vin{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+/* ролик 01 після морфу [+]: перший кадр збігається з дужками, тож лише короткий перехід без масштабу */
+.media video.on.cut{animation:vcut .22s linear both}
+@keyframes vcut{from{opacity:0}to{opacity:1}}
+/* геометрія з розкадровки (стани A1–A4/Final); ролик 16:9 без спотворень */
+.media video[data-i="0"]{left:-93px;top:577px;width:986px}
+.media video[data-i="1"]{left:17.9px;top:592.8px;width:866.1px}
+.media video[data-i="2"]{left:-87.5px;top:586px;width:972.9px}
+.media video[data-i="3"]{left:-78.9px;top:593.3px;width:962.9px}
+
+/* ---------- HTML-знак [+] ---------- */
+.sign{position:absolute;inset:0;width:1920px;height:1080px;z-index:3;pointer-events:none;overflow:visible}
+
+/* ---------- Панель керування ---------- */
+.player{position:fixed;right:20px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;
+  font:600 14px/1 var(--key);color:#fff;opacity:.35;transition:opacity .25s}
+.player:hover,.player:focus-within,.player.awake{opacity:1}
+.player.idle{opacity:0}
+.player button{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);height:36px;padding:0 14px;font:inherit;cursor:pointer}
+.player button:disabled{opacity:.35;cursor:default}
+.player button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.player .counter{padding:0 10px;min-width:56px;text-align:center}
+.player.hidden{display:none}
+
+html.rm *{transition:none!important;animation:none!important}
+
+/* Стан активного пункту (кадри A1–A4): активний — синій номер, білий заголовок і опис;
+   решта — номер і заголовок #666 без опису */
+.streams[data-k="open"] .row[data-s="closed"] .num span,
+.streams[data-k="open"] .row[data-s="closed"] .txt h3{color:#666}
+.streams[data-k="open"] .row[data-s="open"] .num span{color:var(--blue)}
+
+/* ---------- Таймлайн першого автоплею ---------- */
+@property --nf{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes numfill{from{--nf:0%}to{--nf:100%}}
+@keyframes tlfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* верхня лінія активного пункту (для 01 — верхня межа колонки, для 02–04 — межа над пунктом) */
+.tl{position:absolute;left:0;top:-1.3px;width:100%;height:1.3px;background:var(--blue);
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none;z-index:1}
+/* автоплей: номер спершу білий і заповнюється синім зліва направо, поки лінія проходить над ним */
+.streams[data-m="auto"] .row[data-s="open"] .num span{color:transparent;transition:none;--nf:0%;
+  background-image:linear-gradient(90deg,var(--blue) var(--nf),#fff var(--nf));-webkit-background-clip:text;background-clip:text}
+.streams[data-m="auto"][data-run="1"] .row[data-s="open"] .num span{animation:numfill var(--nd,200ms) linear forwards}
+.streams[data-m="auto"][data-run="1"] .row[data-s="open"] .tl{animation:tlfill var(--auto,6000ms) linear forwards}

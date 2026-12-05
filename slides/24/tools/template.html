@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Слайд 24 — MISSION CUSTOMER PIPELINE</title>
+<link rel="stylesheet" href="assets/css/slide.css">
+</head>
+<body>
+<!-- Shared vector geometry: one stable <path id="geo-ISO3"> per country. Both map scales reference it with <use>. -->
+<svg class="geo-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="geo">
+%%GEO%%
+    </g>
+    <symbol id="sym-std" viewBox="0 0 39 22"><path fill="currentColor" d="M14.9986 0V5.90084H6.40759V16.0975H14.9986V22H0V0H14.9986Z"/><path fill="currentColor" d="M24.0014 0V5.90084H32.5924V16.0975H24.0014V22H39V0H24.0014Z"/><circle fill="currentColor" cx="19" cy="11" r="4"/></symbol>
+    <symbol id="sym-ua" viewBox="0 0 39 22"><path fill="currentColor" d="M14.9986 0V5.90084H6.40759V16.0975H14.9986V22H0V0H14.9986Z"/><path fill="currentColor" d="M24.0014 0V5.90084H32.5924V16.0975H24.0014V22H39V0H24.0014Z"/><path fill="currentColor" d="M24 14.1484H14.2148L19.1074 6.7334Z"/></symbol>
+    <symbol id="sym-wh" viewBox="0 0 35 22"><path fill="currentColor" d="M14.9986 0V5.90084H6.40759V16.0975H14.9986V22H0V0H14.9986Z"/><path fill="currentColor" d="M20.0014 0V5.90084H28.5924V16.0975H20.0014V22H35V0H20.0014Z"/></symbol>
+    <symbol id="sym-lic" viewBox="0 0 37 22"><path fill="currentColor" d="M14.9986 0V5.90084H6.40759V16.0975H14.9986V22H0V0H14.9986Z"/><path fill="currentColor" d="M22.0014 0V5.90084H30.5924V16.0975H22.0014V22H37V0H22.0014Z"/></symbol>
+    <symbol id="sym-fut" viewBox="0 0 37 22"><path fill="currentColor" d="M14.9986 0V5.90084H6.40759V16.0975H14.9986V22H0V0H14.9986Z"/><path fill="currentColor" d="M22.0014 0V5.90084H30.5924V16.0975H22.0014V22H37V0H22.0014Z"/><rect fill="currentColor" x="10" y="8" width="17" height="6"/></symbol>
+  </defs>
+</svg>
+
+<div class="viewport" id="viewport">
+<main class="stage" id="stage" data-slide="customer-pipeline" aria-label="MISSION CUSTOMER PIPELINE">
+
+  <canvas class="layer" id="globe" aria-hidden="true"></canvas>
+
+  <!-- World map (scale 1): clusters of light dots + glowing country outlines, all on #000 -->
+  <svg class="layer map-world" id="map-world" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="World map">
+    <defs>
+      <clipPath id="wclip"><rect x="0" y="0" width="1920" height="1080"/></clipPath>
+      <filter id="olW" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="glowW" filterUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <g clip-path="url(#wclip)">
+      <g class="land">%%LAND%%</g>
+      <g class="dots dots-world">%%DOTS_W%%</g>
+      <g class="tws tws-world">%%TW_W%%</g>
+      <g class="mesh"><use href="#mesh-borders" class="mb"/><use href="#mesh-coast" class="mc"/></g>
+      <g class="hl-layer hl-glow glow-a" filter="url(#glowW)">%%GLOW_A%%</g>
+      <g class="hl-layer hl-glow glow-b" filter="url(#glowW)">%%GLOW_B%%</g>
+      <g class="hl-layer hl-crisp" id="hl-world">%%HL_W%%</g>
+    </g>
+  </svg>
+
+  <!-- Legend -->
+  <aside class="legend" id="legend" aria-label="Legend">
+    <div class="li rv" data-cat="1" tabindex="0">
+      <div class="li-row"><svg class="ico c1" width="39" height="22" viewBox="0 0 39 22" aria-hidden="true"><use href="#sym-std"/></svg><span class="li-t">Turnkey security systems · 8</span></div>
+      <p class="li-d">Norway · Estonia · Latvia · Lithuania · Switzerland · Italy · UAE · Angola</p>
+    </div>
+    <div class="li rv" data-cat="2" tabindex="0">
+      <div class="li-row"><svg class="ico c2" width="39" height="22" viewBox="0 0 39 22" aria-hidden="true"><use href="#sym-ua"/></svg><span class="li-t">Standalone products · 1</span></div>
+      <p class="li-d">Ukraine</p>
+    </div>
+    <div class="li rv" data-cat="3" tabindex="0">
+      <div class="li-row"><svg class="ico c3" width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><use href="#sym-lic"/></svg><span class="li-t">Manufacturing licenses · 4</span></div>
+      <p class="li-d">USA · Canada · Germany · Poland</p>
+    </div>
+    <div class="li li4 rv" data-cat="4" tabindex="0">
+      <div class="li-row"><svg class="ico c4" width="37" height="22" viewBox="0 0 37 22" aria-hidden="true"><use href="#sym-fut"/></svg><span class="li-t">Future dual-use applications</span></div>
+    </div>
+  </aside>
+
+  <!-- Zoom frame + connector -->
+  <svg class="layer over" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
+    <g id="zf" class="zf">
+      <rect class="zf-dash" x="881" y="277" width="219" height="214"/>
+      <path class="zf-corner" d="M881 292V277H896M1100 292V277H1085M881 476V491H896M1100 476V491H1085"/>
+    </g>
+    <path id="conn" class="conn" pathLength="1" d="M1100.17 277.74L1193.67 192.74"/>
+  </svg>
+
+  <!-- Europe (scale 2): same outline geometry, separate framing; dots are re-sampled for the larger scale -->
+  <div class="panel" id="panel">
+    <svg id="map-europe" width="655" height="831" viewBox="0 0 655 831" role="img" aria-label="Europe">
+      <defs>
+        <filter id="olE" filterUnits="userSpaceOnUse" x="0" y="0" width="655" height="831"><feGaussianBlur stdDeviation="2.6"/></filter>
+        <filter id="glowE" filterUnits="userSpaceOnUse" x="0" y="0" width="655" height="831"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <rect width="655" height="831" fill="#000"/>
+      <g class="land"><g transform="%%EU_MATRIX%%">%%LAND%%</g></g>
+      <g class="dots dots-europe">%%DOTS_E%%</g>
+      <g class="tws tws-europe">%%TW_E%%</g>
+      <g class="mesh"><g transform="%%EU_MATRIX%%"><use href="#mesh-borders" class="mb"/><use href="#mesh-coast" class="mc"/></g></g>
+      <g class="hl-layer hl-glow glow-a" filter="url(#glowE)"><g transform="%%EU_MATRIX%%">%%GLOW_A%%</g></g>
+      <g class="hl-layer hl-glow glow-b" filter="url(#glowE)"><g transform="%%EU_MATRIX%%">%%GLOW_B%%</g></g>
+      <g class="hl-layer hl-crisp" id="hl-europe"><g transform="%%EU_MATRIX%%">%%HL_W%%</g></g>
+      <rect x="195" y="-11" width="252" height="101" fill="#000"/>
+    </svg>
+  </div>
+  <svg class="brk brk-l" id="brk-l" width="105" height="832" viewBox="0 0 105 832" aria-hidden="true"><path fill="#fff" d="M104.562 0V41.1372H44.6709V790.223H104.562V831.372H0.000839233V0H104.562Z"/></svg>
+  <svg class="brk brk-r" id="brk-r" width="105" height="832" viewBox="0 0 105 832" aria-hidden="true"><path fill="#fff" d="M0.000284646 0V41.1372H59.8916V790.223H0.000284646V831.372H104.562V0H0.000284646Z"/></svg>
+  <div class="eu-tag rv" id="eu-tag">Europe</div>
+
+  <!-- Country pins: icon + name plate (text stays text) -->
+  <div class="pins" id="pins">
+%%PINS%%
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="label rv" id="label">Customer pipeline</div>
+    <svg class="logo rv" id="logo" width="198" height="35" viewBox="0 0 198 35" role="img" aria-label="MISSION"><path fill="#fff" d="%%LOGO%%"/></svg>
+  </header>
+  <h1 class="headline rv" id="headline">MISSION CUSTOMER PIPELINE</h1>
+</main>
+</div>
+
+<nav class="player" id="player" aria-label="Presentation controls">
+  <button type="button" id="btn-back" aria-label="Back" disabled>← Back</button>
+  <span class="counter" aria-live="polite"><span id="cur">1</span> / <span id="total">1</span></span>
+  <button type="button" id="btn-next" aria-label="Next">Next →</button>
+  <button type="button" id="btn-full" aria-label="Full Screen">⛶</button>
+</nav>
+<script src="assets/js/slide.js"></script>
+</body>
+</html>

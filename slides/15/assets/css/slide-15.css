@@ -1,0 +1,41 @@
+/* ===== 15 · Mission AI (Figma 117:3174, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+
+/* Background: LiDAR flyover video drawn into a canvas (particle break-up under the cursor) */
+.s15-bgwrap{position:absolute;inset:0;overflow:hidden;background:#05060f}
+.s15-dots{position:absolute;left:-6.15px;top:0;width:1932.3px;height:1080px}   /* scene 569:318 covering 1920×1080, centred */
+.s15-vid{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;opacity:0;pointer-events:none}
+.s15-cv{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;pointer-events:none}
+
+/* Header (Figma: 132 px side margins, top 103) */
+.s15-hdr{position:absolute;left:132px;top:103px;width:1656px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.s15-label{display:flex;background:var(--blue);padding:10px 15px}
+.s15-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap}
+
+/* Thesis */
+.s15-thesis{position:absolute;left:132px;top:199px;width:952.81px;padding-right:64px;display:flex;flex-direction:column;gap:24px;color:#fff}
+.s15-title{font-family:var(--wide-heavy);font-weight:normal;font-size:100px;line-height:1;letter-spacing:-2px;text-transform:uppercase;width:952px}
+.s15-sub{font-family:var(--key-reg);font-size:32px;line-height:1.1;letter-spacing:-.64px}
+
+/* AI Pilot card */
+.s15-br{position:absolute;top:199px;width:118.595px;height:304.525px;display:block}
+.s15-br.l{left:1084.81px}
+.s15-br.r{left:1701.41px}
+.s15-card{position:absolute;left:1203.4px;top:240px;width:498px;height:223px;background:#fff;transform-origin:50% 50%}
+.s15-pilot{position:absolute;left:1227.4px;top:262px;width:446px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.s15-tag{display:inline-flex;background:var(--blue);padding:6px 10px;font-family:var(--wide-bold);font-size:18px;line-height:1;color:#fff;white-space:nowrap}
+.s15-pilot-h{font-family:var(--key-demi);font-size:40px;line-height:1;height:31px;letter-spacing:-1.2px;color:#000;white-space:nowrap}
+.s15-pilot-d{width:448px;font-family:var(--key-reg);font-size:24px;line-height:1.2;letter-spacing:-.48px;color:#000}
+
+/* 4 components */
+.s15-cols{position:absolute;left:100px;top:739px;width:1720px;height:277px;display:flex}
+.s15-hl{position:absolute;left:0;right:0;height:1.3px;background:var(--line);transform-origin:left center;z-index:2}
+.s15-hl.top{top:0}.s15-hl.bottom{bottom:0}
+.s15-vl{position:absolute;top:1.3px;bottom:1.3px;width:1.3px;background:var(--line);transform-origin:center top;z-index:2}
+.s15-col{flex:1;min-width:0;margin:1.3px 0;background:rgba(0,0,0,.6);padding:40px 32px 56px;display:flex;flex-direction:column;gap:20px}
+.s15-col .n{font-family:var(--wide-heavy);font-size:20px;line-height:1;letter-spacing:-.4px;color:var(--g8)}
+.s15-col .t{font-family:var(--wide-heavy);font-size:32px;line-height:1.05;letter-spacing:-.64px;color:#fff}
+.s15-col .d{font-family:var(--key-reg);font-size:28px;line-height:1.1;letter-spacing:-.56px;color:var(--g2)}
+
+/* content lies on top of the dot video but lets the mouse through, so the cursor effect works under it (client 05.12) */
+#mission-ai > :not(.s15-bgwrap){pointer-events:none}

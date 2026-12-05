@@ -1,0 +1,6 @@
+/* Вебшрифти Cy Grotesk Std (гайд 9.3a). Файли .woff2 кладуться в assets/fonts/ з такими іменами.
+   Станом на збірку цих файлів немає в проєкті: див. README.md. До їх появи діє запасний шрифт зі стеку в slide.css. */
+@font-face{font-family:'Cy Grotesk Key';src:url('../fonts/CyGroteskStd-KeyRegular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Cy Grotesk Key';src:url('../fonts/CyGroteskStd-KeyDemi.woff2') format('woff2');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Cy Grotesk Wide';src:url('../fonts/CyGroteskStd-WideBold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:'Cy Grotesk Wide';src:url('../fonts/CyGroteskStd-WideHeavy.woff2') format('woff2');font-weight:800;font-style:normal;font-display:block}

@@ -1,0 +1,71 @@
+/* Cy Grotesk Std (Kobuzan) — loaded from this build (guide 9.3a) */
+@font-face{font-family:"Cy Grotesk Key";src:url("../fonts/CyGroteskStd-KeyRegular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Key";src:url("../fonts/CyGroteskStd-KeyDemi.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Wide";src:url("../fonts/CyGroteskStd-WideBold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Wide";src:url("../fonts/CyGroteskStd-WideHeavy.woff2") format("woff2");font-weight:800;font-style:normal;font-display:block}
+
+:root{--key:"Cy Grotesk Key",system-ui,sans-serif;--wide:"Cy Grotesk Wide","Arial Black",sans-serif;--blue:#4849FF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{font-family:var(--key);font-weight:400;-webkit-font-smoothing:antialiased}
+
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5));background:#000;overflow:hidden}
+.slide{position:absolute;inset:0}
+
+/* parallax layers: transform is set by JS (translate only) */
+.layer{position:absolute;will-change:transform}
+
+/* depth 1 — live globe (Three.js scene of the MISSION cover). Full 1920×1080 canvas, black background.
+   Parallax moves the globe inside the scene (setFrame), so no canvas edge can ever show. */
+.l-globe{left:0;top:0;width:1920px;height:1080px;z-index:1}
+.globe-reveal{position:absolute;inset:0;overflow:hidden;clip-path:inset(50% 50% 50% 50%)}
+.globe-host{position:absolute;inset:0;cursor:default;touch-action:none}
+.globe-host.ready{cursor:grab}
+.globe-host.dragging{cursor:grabbing}
+.globe-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.markers{position:absolute;inset:0;pointer-events:none}
+.bracket{position:absolute;width:22px;height:14px;transform:translate(-50%,-50%);opacity:0;will-change:opacity,transform}
+.bracket::before,.bracket::after{content:"";position:absolute;top:0;width:6px;height:100%;border:2.5px solid #fff;box-sizing:border-box}
+.bracket::before{left:0;border-right:none}
+.bracket::after{right:0;border-left:none}
+
+/* depth 3 — content layer (full slide box; children placed in slide px from Figma) */
+.l-content{left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:3}   /* top: tiles cover the grid */
+/* logo: Figma 291×52 at x150 y118; MISSION.json composition 1920×1080 scaled 0.1903 */
+.logo-box{position:absolute;left:112.89px;top:40.69px;width:365.37px;height:205.6px}
+.logo-anim{position:absolute;inset:0}
+.logo-anim svg{display:block}
+.logo-static{position:absolute;left:37.11px;top:77.31px;width:291px;height:51.4px;display:none}
+body.no-lottie .logo-anim{display:none}
+body.no-lottie .logo-static{display:block}
+/* title: Figma 181:4092 x150 y280 964×360, Wide Heavy 90/100 %, uppercase, 2nd sentence blue */
+.title{position:absolute;left:150px;top:280px;width:964.17px;font-family:var(--wide);font-weight:800;font-size:90px;line-height:1;letter-spacing:0;text-transform:uppercase;color:#fff}
+.title .accent{color:var(--blue)}
+/* plate: Figma 181:4093 x1227 y118 594×883, black; 4 cards with 1 px #5E5E5E stroke inside */
+.plate{pointer-events:auto;list-style:none;position:absolute;left:1227px;top:118px;width:594px;height:883px;background:#000;display:grid;grid-template-rows:222px repeat(3,220.333px)}
+.card{position:relative;display:flex}
+.card::after{content:"";position:absolute;inset:0;border:1px solid #5E5E5E;pointer-events:none}   /* stroke drawn over the photo */
+.card-photo{display:block;width:176px;height:220px;margin:1px 0 0 1px;object-fit:cover;flex:none}
+.card:not(:first-child) .card-photo{margin-top:0;height:219.333px}
+.card-text{position:relative;flex:1;padding:32px}
+.card-name{font-weight:600;font-size:34px;line-height:1;letter-spacing:-.02em;color:#fff}
+.card-role{margin-top:10px;font-size:22px;line-height:1.15;letter-spacing:-.01em;color:var(--blue)}
+.card-mail{position:absolute;left:32px;top:165px;font-size:22px;line-height:1;letter-spacing:-.01em;color:#fff;text-decoration:none}
+.card:first-child .card-mail{top:166px}
+.card-mail:hover{color:var(--blue)}
+
+/* depth 2 — grid layer, always UNDER the content: the tiles' opaque black field masks it */
+.l-grid{left:-40px;top:-40px;width:2000px;height:1160px;pointer-events:none;z-index:2}
+.grid{position:absolute;inset:0;width:100%;height:100%}
+
+/* controls (guide 9.4) */
+.controls{position:fixed;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:10;opacity:.35;transition:opacity .3s}
+.controls:hover,.controls:focus-within,body.show-ui .controls{opacity:1}
+.ctl{font:500 13px/1 system-ui,sans-serif;color:#fff;background:rgba(38,38,38,.85);border:1px solid #404040;padding:9px 12px;cursor:pointer}
+.ctl:hover{background:var(--blue);border-color:var(--blue)}
+.ctl:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.counter{font:600 13px/1 system-ui,sans-serif;color:#B2B2B2;min-width:52px;text-align:center}
+.replay{position:fixed;left:14px;bottom:14px;z-index:10;font:500 12px/1 system-ui;color:#888;background:rgba(20,20,20,.8);border:1px solid #333;padding:8px 10px;cursor:pointer;opacity:.35}
+.replay:hover{opacity:1;color:#fff}
+body.clean .replay{display:none}

@@ -1,0 +1,57 @@
+/* ===== 13 · One system (Figma 117:3559, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+
+.s13-br{position:absolute;top:35px;width:165px;height:1010.01px;display:block}
+.s13-br.l{left:35px}
+.s13-br.r{left:1720px}
+
+/* Title + subtitle */
+.s13-head{position:absolute;left:144px;top:128px;display:flex;flex-direction:column;gap:16px;white-space:nowrap}
+.s13-title{font-family:var(--key-demi);font-weight:normal;font-size:50px;line-height:1;letter-spacing:-1.5px;color:#fff}
+.s13-sub{font-family:var(--key-reg);font-size:32px;line-height:1.1;letter-spacing:-.64px;color:var(--g2)}
+
+/* Label */
+.s13-label{position:absolute;left:1495px;top:128px;display:flex;background:var(--blue);padding:10px 15px}
+.s13-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap}
+
+/* Legend: text kept as written, shown as "New technologies" like in Figma */
+.s13-legend{position:absolute;left:1227px;top:218px;display:flex;gap:32px;align-items:flex-start}
+.lg{display:flex;align-items:center;gap:13.409px}
+.sw{display:block;width:37.545px;height:21.455px;background:var(--g8)}
+.sw.new{background:#fff}
+.lg-t{font-family:var(--key-demi);font-size:21.455px;line-height:1;color:#fff;text-transform:lowercase;white-space:nowrap}
+.lg-t::first-letter{text-transform:uppercase}
+.lg.old .lg-t{color:var(--g8)}
+
+/* Domains table */
+.s13-table{position:absolute;left:144px;top:264px;width:1618px;height:478px}
+.s13-hl{position:absolute;left:0;right:0;height:1.3px;background:var(--line);transform-origin:left center;z-index:2}
+.s13-hl.top{top:0}.s13-hl.bottom{bottom:0}
+.s13-vl{position:absolute;top:1.3px;bottom:1.3px;width:1.3px;background:var(--line);transform-origin:center top;z-index:2}
+.s13-col{position:absolute;top:1.3px;bottom:1.3px;width:404.5px;padding:20px 24px 22px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;overflow:hidden}
+.s13-tag{display:inline-flex;background:#fff;padding:6px 10px;font-family:var(--wide-bold);font-size:20px;line-height:1;color:#000;white-space:nowrap}
+.s13-list{display:flex;flex-direction:column;gap:6px;font-family:var(--key-demi);font-size:18px;line-height:1.1;letter-spacing:-.36px;white-space:nowrap}
+.s13-list .new{color:#fff}
+.s13-list .old{color:#646464}
+.s13-media{position:absolute;left:0;top:238.7px;width:404.5px;height:236.7px;overflow:hidden;background:#0d0d0d}
+.s13-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+/* Connectors */
+.s13-lines{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.s13-lines .draw{fill:none;stroke:#fff;stroke-width:6}
+.flow{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:4 5;animation:flowRun .9s linear infinite}
+.flow.blue{stroke:#4849FF}
+.flow.white{stroke:rgba(255,255,255,.6)}
+@keyframes flowRun{to{stroke-dashoffset:-9}}   /* dashes run from the start of each line to its target */
+
+/* MISSION centre */
+.s13-protocol{position:absolute;left:486px;top:846px;width:281.33px;text-align:right;font-family:var(--wide-bold);font-size:24px;line-height:1.08;letter-spacing:4.8px;color:#9a9a9a}
+.s13-centre{position:absolute;left:791px;top:813px;width:340px;height:106px;border:1.5px solid #fff}
+.s13-sign{position:absolute;left:120.5px;top:13.5px;width:96.8px;height:41.16px;display:block}
+.s13-centre-t{position:absolute;left:18.5px;top:64.5px;width:300px;text-align:center;font-family:var(--wide-heavy);font-size:25.67px;line-height:1;text-transform:uppercase;color:#fff;white-space:nowrap}
+
+/* Target boxes */
+.s13-box{position:absolute;top:975.17px;width:300px;height:60px;display:flex;align-items:center;justify-content:center;background:#1a1a1a;border:1.3px solid #404040;font-family:var(--key-demi);font-size:26px;line-height:1;letter-spacing:-.52px;color:#fff;white-space:nowrap}
+.s13-box.blue{background:var(--blue);border:0}
+
+@media (prefers-reduced-motion: reduce){ .flow{animation:none} }

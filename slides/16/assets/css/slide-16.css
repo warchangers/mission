@@ -1,0 +1,55 @@
+/* ===== 16 · How we build it (Figma 117:3634, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+#how-we-build{background:#000}
+
+/* Header (Figma: 100 px side margins, top 80) */
+.s16-hdr{position:absolute;left:100px;top:80px;width:1720px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.s16-label{display:flex;background:var(--blue);padding:10px 15px}
+.s16-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap}
+.s16-title{position:absolute;left:100px;top:162px;font-family:var(--key-demi);font-weight:normal;font-size:56px;line-height:1;letter-spacing:-1.68px;color:#fff;white-space:nowrap}
+
+/* Timeline */
+.s16-tl{position:absolute;inset:0;pointer-events:none}
+.s16-line{position:absolute;top:391.25px;width:344px;height:1.5px;background:var(--blue);transform-origin:left center}
+.s16-tail{position:absolute;left:1476px;top:391.25px;width:344px;height:1.5px;display:block;overflow:visible;transform-origin:left center}
+.s16-tail line{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:5.931 5.931;stroke-dashoffset:2.966;animation:s16dash .7s linear infinite}
+@keyframes s16dash{from{stroke-dashoffset:2.966}to{stroke-dashoffset:-8.896}}   /* dashes keep running to the right: the path continues */
+
+.s16-step{position:absolute;top:0;width:308px}
+.s16-num{position:absolute;left:0;top:330px;font-family:var(--wide-heavy);font-size:36px;line-height:1;letter-spacing:-.72px;color:#fff;white-space:nowrap}
+.s16-node{position:absolute;left:0;top:383px;width:18px;height:18px;background:var(--blue);box-shadow:0 0 0 4px #000;z-index:1}   /* Figma: 18 px node, 4 px black outside stroke cuts the line */
+.s16-txt{position:absolute;left:0;top:428px;width:308px;display:flex;flex-direction:column;gap:14px}
+.s16-txt .t{font-family:var(--wide-heavy);font-size:38px;line-height:1.05;letter-spacing:-.76px;color:#fff;min-height:79.8px}   /* 2 lines, as in Figma */
+.s16-txt .d{font-family:var(--key-reg);font-size:24px;line-height:1.2;letter-spacing:-.48px;color:var(--g2)}
+
+/* Summary */
+.s16-sum{position:absolute;left:100px;top:715px;width:1720px;display:flex}
+.s16-hl{position:absolute;left:0;right:0;height:1.3px;background:var(--line);transform-origin:left center}
+.s16-hl.top{top:0}.s16-hl.bottom{bottom:0}
+.s16-vl{position:absolute;left:858.7px;top:1.3px;bottom:1.3px;width:1.3px;background:var(--line);transform-origin:center top}
+.s16-col{flex:1;min-width:0;margin:1.3px 0;padding:36px 32px 44px;display:flex;flex-direction:column;gap:16px}
+.s16-col .t{font-family:var(--wide-heavy);font-size:36px;line-height:1;letter-spacing:-.72px;color:#fff}
+.s16-col .s{font-family:var(--key-demi);font-size:32px;line-height:1.1;letter-spacing:-.64px;color:#fff}
+.s16-col .d{font-family:var(--key-reg);font-size:26px;line-height:1.1;letter-spacing:-.52px;color:var(--g2)}
+
+/* S16 extras (slide-16.js) */
+.s16-num,.s16-txt{transition:opacity .45s ease}
+.s16-step.is-dim .s16-num,.s16-step.is-dim .s16-txt{opacity:.35}   /* nodes stay bright */
+.s16-txt .d{transition:color .45s ease}
+.s16-step.is-current .d{color:#fff}
+/* Hover: the hovered step stays white, the others fade to grey */
+.s16-step::before{content:"";position:absolute;left:-18px;top:315px;width:344px;height:290px;pointer-events:auto;cursor:default}
+.s16-tl:has(.s16-step:hover) .s16-step:not(:hover) .s16-num,
+.s16-tl:has(.s16-step:hover) .s16-step:not(:hover) .s16-txt{opacity:.35}
+.s16-tl .s16-step:hover .s16-num,
+.s16-tl .s16-step:hover .s16-txt{opacity:1}
+.s16-tl .s16-step:hover .d{color:#fff}
+
+/* ping ring from a node */
+.s16-ping{position:absolute;top:383px;width:18px;height:18px;box-sizing:border-box;border:1.5px solid var(--blue);box-shadow:0 0 12px rgba(72,73,255,.6);pointer-events:none}
+/* glowing pulse along the line */
+.s16-pulse{position:absolute;left:0;top:388px;width:220px;height:8px;opacity:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse 50% 50% at 70% 50%,#fff 0,#a9aaff 25%,rgba(72,73,255,.7) 55%,rgba(72,73,255,0) 100%);
+  filter:blur(.5px) drop-shadow(0 0 8px rgba(72,73,255,.9))}
+
+@media (prefers-reduced-motion: reduce){.s16-tail line{animation:none}.s16-pulse,.s16-ping{display:none}}

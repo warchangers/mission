@@ -1,0 +1,145 @@
+/* MISSION · Слайд 24 · CUSTOMER PIPELINE (16:9, 1920x1080)
+   FONTS: the original Cy Grotesk Std web fonts were not supplied. Temporary substitutes (assets/fonts/substitute/)
+   are mapped below. To switch to the originals: put CyGroteskStd-WideHeavy / -WideBold / -KeyDemi / -KeyRegular .woff2
+   into assets/fonts/ and change the four src lines (see README.md). */
+@font-face{font-family:"Cy Grotesk Wide";font-weight:800;font-style:normal;font-display:block;src:url("../fonts/substitute/ArchivoExpanded-Heavy.woff2") format("woff2")}
+@font-face{font-family:"Cy Grotesk Wide";font-weight:700;font-style:normal;font-display:block;src:url("../fonts/substitute/ArchivoExpanded-Bold.woff2") format("woff2")}
+@font-face{font-family:"Cy Grotesk Key";font-weight:600;font-style:normal;font-display:block;src:url("../fonts/substitute/Inter-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Cy Grotesk Key";font-weight:400;font-style:normal;font-display:block;src:url("../fonts/substitute/Inter-Regular.woff2") format("woff2")}
+
+:root{
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --blue:#4849ff; --grey:#b2b2b2; --line:#5e5e5e;
+  --c1:#00dfa4; --c2:#ddff00; --c3:#ffffff; --c4:#5081ff;
+  --dim-t:#5e5e5e; --dim-d:#404040;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#000000;overflow:hidden}
+body{font-family:"Cy Grotesk Key",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.geo-defs{position:absolute;width:0;height:0;overflow:hidden}
+.viewport{position:fixed;inset:0;overflow:hidden;background:#000}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:#000000;transform-origin:0 0;overflow:hidden;color:#fff}
+.layer{position:absolute;left:0;top:0}
+.over{pointer-events:none}
+
+/* ---- map: monochrome night map (black oceans, near-black land, thin grey coast/borders, light-grey dots) ---- */
+#geo path{vector-effect:non-scaling-stroke}
+.ld{fill:#070808;stroke:none}
+.mb{fill:none;stroke:rgba(150,155,160,.34);stroke-width:.6px;stroke-linejoin:round;stroke-linecap:round}
+.mc{fill:none;stroke:rgba(196,200,204,.58);stroke-width:.9px;stroke-linejoin:round;stroke-linecap:round}
+.dots path{fill:none;stroke-linecap:round;transition:stroke 1.6s var(--ease),stroke-opacity 1.6s var(--ease)}
+.dots-world .d1{stroke:#a3a6a9;stroke-width:1px;stroke-opacity:.17}
+.dots-world .d2{stroke:#b8bbbe;stroke-width:1.4px;stroke-opacity:.32}
+.dots-world .d3{stroke:#e2e4e6;stroke-width:1.9px;stroke-opacity:.72}
+.dots-world .d4{stroke:#fff;stroke-width:2.6px;stroke-opacity:.95}
+.dots-europe .d1{stroke:#a3a6a9;stroke-width:1.3px;stroke-opacity:.2}
+.dots-europe .d2{stroke:#b8bbbe;stroke-width:1.8px;stroke-opacity:.36}
+.dots-europe .d3{stroke:#e2e4e6;stroke-width:1.9px;stroke-opacity:.62}
+.dots-europe .d4{stroke:#fff;stroke-width:2.5px;stroke-opacity:.85}
+.hl-on .dots [data-hl].d1{stroke:#5a56ff;stroke-opacity:.8}
+.hl-on .dots [data-hl].d2{stroke:#7d78ff;stroke-opacity:.9}
+.hl-on .dots [data-hl].d3{stroke:#cfc8ff;stroke-opacity:1}
+.hl-on .dots [data-hl].d4{stroke:#fff;stroke-opacity:1}
+/* single-point twinkles: sparse, brief, soft */
+.tw{opacity:0;animation:twinkle var(--dur) ease-in-out var(--del) infinite}
+.tw-halo{fill:none;stroke:#cfd3d8;stroke-width:5px;stroke-linecap:round;stroke-opacity:.1}
+.tw-core{fill:none;stroke:#fff;stroke-width:2px;stroke-linecap:round;stroke-opacity:.7}
+.tws-europe .tw-halo{stroke-width:7px}.tws-europe .tw-core{stroke-width:2.6px}
+@keyframes twinkle{0%,80%,100%{opacity:0}90%{opacity:1}}
+/* intro: globe canvas first, then the vector map takes over in the very same frame */
+#globe{width:1920px;height:1080px;pointer-events:none}
+.dots,.tws,.land,.mesh{opacity:0}
+.map-on .dots,.map-on .mesh{opacity:1}
+.tws{transition:opacity 1.8s ease-in-out}
+.map-on .tws{opacity:1}
+/* land fill fades in softly through transparency after the unroll */
+.land{transition:opacity 1.8s ease-in-out}
+.map-on .land{opacity:1}
+.hl-layer{opacity:0;transition:opacity 1.6s var(--ease)}
+.hl-on .hl-layer{opacity:1}
+.hl{fill:rgba(60,56,235,.10);stroke:#a898ff;stroke-width:1.3px;stroke-linejoin:round;cursor:default;transition:fill .35s var(--ease)}
+.hl.is-hover{fill:rgba(96,92,255,.26)}
+.g{fill:rgba(88,66,255,.10);stroke:#6a4dff;stroke-width:5px;stroke-linejoin:round}
+/* soft flowing light along the purple outlines (slow, offset phases, no flashes) */
+.shimmer .hl-crisp .hl{animation:shimmer 6.4s ease-in-out infinite;animation-delay:calc(var(--i)*.55s)}
+.shimmer .glow-a{animation:glowa 6.4s ease-in-out infinite}
+.shimmer .glow-b{animation:glowb 6.4s ease-in-out infinite}
+@keyframes shimmer{0%,100%{stroke:#8472ff}35%{stroke:#c9bfff}70%{stroke:#9a8aff}}
+@keyframes glowa{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes glowb{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* ---- reveal helpers (fade-up 600ms, translate 24px) ---- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* ---- header ---- */
+.header{position:absolute;left:100px;top:80px;width:1720px;height:42px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.label{background:var(--blue);color:#000;padding:10px 15px;height:42px;font:800 30px/22px "Cy Grotesk Wide",sans-serif;letter-spacing:-.6px;text-transform:uppercase;white-space:nowrap}
+.logo{display:block}
+.headline{position:absolute;left:100px;top:169px;font:800 44px/44px "Cy Grotesk Wide",sans-serif;letter-spacing:-.88px;white-space:nowrap;pointer-events:none}
+
+/* ---- zoom frame ---- */
+.zf{transform-box:fill-box;transform-origin:50% 50%;transform:scale(.02);opacity:0;transition:transform .7s var(--ease),opacity .45s var(--ease)}
+.zf.in{transform:none;opacity:1}
+.zf-dash{fill:none;stroke:#fff;stroke-width:2px;stroke-dasharray:9.39 4.69;vector-effect:non-scaling-stroke}
+.zf-corner{fill:none;stroke:#fff;stroke-width:2px;vector-effect:non-scaling-stroke}
+.conn{fill:none;stroke:#fff;stroke-width:2px;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--ease)}
+.conn.in{stroke-dashoffset:0}
+
+/* ---- Europe panel + brackets ---- */
+.panel{position:absolute;left:1196px;top:191px;width:655px;height:831px;overflow:hidden;opacity:0;clip-path:inset(0 327.5px);transition:clip-path .7s var(--ease),opacity .5s var(--ease)}
+.panel.in{opacity:1;clip-path:inset(0 0)}
+.panel svg{display:block}
+.brk{position:absolute;top:191px;opacity:0;transition:transform .7s var(--ease),opacity .4s var(--ease);pointer-events:none}
+.brk-l{left:1192px;transform:translateX(226px)}
+.brk-r{left:1746px;transform:translateX(-222px)}
+.brk.in{opacity:1;transform:none}
+.eu-tag{position:absolute;left:1264px;top:262px;background:var(--blue);color:#000;padding:10px;height:38px;font:800 25px/18px "Cy Grotesk Wide",sans-serif;letter-spacing:.5px;text-transform:uppercase;pointer-events:none}
+/* Europe tag: revealed right-to-left in sync with the brackets/panel opening (same 700ms, same easing) */
+.eu-tag.rv{opacity:1;transform:none;clip-path:inset(0 0 0 100%);transition:clip-path .7s var(--ease)}
+.eu-tag.rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+
+/* ---- pins ---- */
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;width:39px;height:22px}
+.is-ready .pin{pointer-events:auto;cursor:default}
+.pin .ico{display:block;filter:drop-shadow(0 0 10px rgba(0,0,0,.8))}
+.ico-1{color:var(--c1)} .ico-2{color:var(--c2)} .ico-3{color:var(--c3)}
+.tag{position:absolute;height:27px;padding:7px;background:#fff;color:#000;font:800 18px/13px "Cy Grotesk Wide",sans-serif;letter-spacing:.36px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+.pin .tag{opacity:0;transition:opacity .5s var(--ease) .12s}
+.pin.in .tag{opacity:1}
+.is-ready .pin,.is-ready .pin .tag{transition:opacity .28s var(--ease),transform .28s var(--ease);transition-delay:0s}
+.pin.is-off,.is-ready .pin.is-off{opacity:0;pointer-events:none}
+
+/* ---- legend ---- */
+.legend{position:absolute;left:76px;top:683.5px;width:440px;padding:8px 24px;background:rgba(0,0,0,0);transition:background-color .6s var(--ease)}
+.legend.in{background:rgba(0,0,0,.85)}
+.li{padding:14px 0;border-top:1px solid var(--line);outline:none;cursor:default}
+.li:first-child{border-top:0}
+.li4{padding:14.5px 0 14px}
+.li-row{display:flex;align-items:center;gap:14px;min-height:24px}
+.li-t{flex:1;font:600 22px/1.1 "Cy Grotesk Key",sans-serif;letter-spacing:.9px;color:#fff;transition:color .3s var(--ease)}
+.li-d{margin-top:8px;font:400 18px/1.2 "Cy Grotesk Key",sans-serif;letter-spacing:.05px;color:var(--grey);transition:color .3s var(--ease)}
+.li .ico{flex:none;filter:drop-shadow(0 0 10px rgba(0,0,0,.8));transition:color .3s var(--ease)}
+.c1{color:var(--c1)} .c2{color:var(--c2)} .c3{color:var(--c3)} .c4{color:var(--c4)}
+.is-ready .li{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.li.is-dim .li-t{color:var(--dim-t)} .li.is-dim .li-d{color:var(--dim-d)} .li.is-dim .ico{color:var(--dim-t)}
+.li:focus-visible .li-t{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:4px;text-decoration-thickness:2px}
+
+/* NOTE: letter-spacing values on .li-t/.li-d compensate the narrower substitute font (Inter); with the original Cy Grotesk Std Key use -0.44px / -0.36px from Figma. */
+/* ---- player (outside the slide canvas) ---- */
+.player{position:fixed;right:20px;bottom:14px;display:flex;align-items:center;gap:10px;opacity:.35;transition:opacity .25s;z-index:10;font:400 13px "Cy Grotesk Key",system-ui,sans-serif;color:#fff}
+.player:hover,.player:focus-within,.player.awake{opacity:1}
+.player.idle{opacity:0}
+.player button{font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);padding:6px 12px;cursor:pointer}
+.player button:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.player button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.player button:disabled{opacity:.35;cursor:default}
+.counter{min-width:44px;text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  .rv,.zf,.panel,.brk,.hl-layer,.conn,.pin .tag,.eu-tag{transition:none!important}
+  .shimmer .hl,.shimmer .hl-glow,.shimmer .dots path,.tw{animation:none!important}
+  #globe{display:none}
+  .dots,.land,.mesh{opacity:1}.tws{opacity:0}
+}

@@ -1,0 +1,48 @@
+/* ===== 19 · What makes us different? (Figma 117:3335, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+#different{background:#000}
+
+/* Header (Figma: 100 px side margins, top 80; label text trimmed to cap height) */
+.s19-hdr{position:absolute;left:100px;top:80px;width:1720px;display:flex;justify-content:space-between;align-items:center}
+.s19-label{display:flex;background:var(--blue);padding:10px 15px}
+.s19-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap;text-box:trim-both cap alphabetic}
+
+/* Thesis */
+.s19-head{position:absolute;left:100px;top:192px;width:1010px;display:flex;flex-direction:column;gap:35px}
+.s19-title{font-family:var(--key-demi);font-weight:normal;font-size:45px;line-height:1;color:#fff}
+.s19-sub{font-family:var(--key-reg);font-size:35px;line-height:1.1;letter-spacing:-.7px;color:var(--g2)}
+
+/* Five principles */
+.s19-list{position:absolute;left:100px;top:463px;width:909px;list-style:none;margin:0;padding:0}
+.s19-row{position:relative}   /* Figma: the 2 px rule sits inside the row padding */
+.s19-rl{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line);transform-origin:left center}
+.s19-in{display:flex;align-items:center;gap:40px;padding:21px 20px 22px}
+.s19-row.first .s19-in{padding-right:40px}
+.s19-row.last .s19-in{padding-bottom:21px}
+.s19-in .n{font-family:var(--wide-heavy);font-size:20px;line-height:1;text-transform:uppercase;color:#fff;opacity:.5}
+.s19-in .t{font-family:var(--key-demi);font-size:45px;line-height:1.2;letter-spacing:-1.35px;color:#fff;white-space:nowrap}
+
+/* Innovation cycle — circle centre ≈ (1465.4, 603.4) */
+.s19-cycle{position:absolute;inset:0;pointer-events:none}
+.s19-qw,.s19-qi{position:absolute;inset:0;transform-origin:1465.4px 603.4px}
+.s19-qi{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.s19-qi.is-on{transform:scale(1.035)}
+.s19-q{position:absolute;display:block;width:294.232px;height:294.232px;overflow:visible}
+.s19-q path{transition:fill .6s ease,opacity .6s ease}
+.s19-qi.is-on .s19-q path{fill:var(--blue);opacity:1}
+.s19-qn{transition:scale .6s cubic-bezier(.2,.7,.2,1)}
+.s19-qi.is-on .s19-qn{scale:1.35}   /* number on the active quadrant grows a little too */
+
+.s19-ql{position:absolute;font-family:var(--key-demi);font-size:30.028px;line-height:1;letter-spacing:-.6006px;text-transform:uppercase;color:#fff;white-space:nowrap}
+.s19-ql.c{text-align:center;translate:-50% 0}
+.s19-ql.r{text-align:right;translate:-100% 0}
+.s19-qn{position:absolute;translate:-50% 0;font-family:var(--wide-bold);font-size:13.534px;line-height:1;letter-spacing:-.2707px;text-transform:uppercase;color:#fff;text-align:center;white-space:nowrap;z-index:2}
+
+.s19-tag{position:absolute;left:1322.99px;top:584.62px;width:278.196px;height:35.536px;display:flex;align-items:center;justify-content:center;background:#fff;padding:0 15.23px;transform-origin:50% 50%;z-index:2}
+.s19-tag span{font-family:var(--wide-heavy);font-size:20.306px;line-height:1.1;letter-spacing:.4061px;text-transform:uppercase;color:#000;white-space:nowrap;text-box:trim-both cap alphabetic}
+
+.s19-arrows{position:absolute;left:1102.975px;top:242.019px;width:725.39px;height:724.34px;display:block;overflow:visible}
+.s19-spin{transform-origin:362.6px 362px;animation:s19spin 18s linear infinite}
+@keyframes s19spin{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion: reduce){.s19-spin{animation:none}}

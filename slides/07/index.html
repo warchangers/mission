@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION · Four domains</title>
+<style>
+/* VOICE: presentation-site MISSION, dark, restrained, motion carries the story
+   IDEA: one continuous scene; text travels, background changes only through video fly-throughs
+   PICTURE: point-cloud battlefield (from Figma), live text + cards on top
+   COLOUR and TYPE: black / white / #B2B2B2 / Mission Blue #4849FF; Cy Grotesk Std (fallback Archivo)
+   LAYOUT: 1920×1080 stage scaled to window; fields 100 px; content to y1000 */
+
+/* Cy Grotesk Std (файли замовника, woff2) */
+@font-face{font-family:"CG Wide Heavy";src:url(fonts/CyGroteskStd-WideHeavy.woff2) format("woff2");font-weight:100 900;font-stretch:50% 200%;font-display:block}
+@font-face{font-family:"CG Wide Bold";src:url(fonts/CyGroteskStd-WideBold.woff2) format("woff2");font-weight:100 900;font-stretch:50% 200%;font-display:block}
+@font-face{font-family:"CG Key Demi";src:url(fonts/CyGroteskStd-KeyDemi.woff2) format("woff2");font-weight:100 900;font-stretch:50% 200%;font-display:block}
+@font-face{font-family:"CG Key Regular";src:url(fonts/CyGroteskStd-KeyRegular.woff2) format("woff2");font-weight:100 900;font-stretch:50% 200%;font-display:block}
+
+:root{--blue:#4849FF;--grey:#B2B2B2;--line:#5E5E5E;
+  --wideH:"CG Wide Heavy","Archivo",sans-serif;--wideB:"CG Wide Bold","Archivo",sans-serif;
+  --demi:"CG Key Demi","Archivo",sans-serif;--reg:"CG Key Regular","Archivo",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:#fff}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000;cursor:pointer;user-select:none}
+.abs{position:absolute}
+.o{opacity:0}.o.show{opacity:1}
+
+/* шрифтові ролі (fallback Archivo тримає ширину/вагу) */
+.wh{font-family:var(--wideH);font-weight:900;font-stretch:125%;text-transform:uppercase}
+.wb{font-family:var(--wideB);font-weight:800;font-stretch:125%;text-transform:uppercase}
+.kd{font-family:var(--demi);font-weight:600;font-stretch:100%}
+.kr{font-family:var(--reg);font-weight:400;font-stretch:100%}
+.trim{line-height:1 !important;text-box:trim-both cap alphabetic}
+@supports not (text-box:trim-both cap alphabetic){.trim{line-height:.73em !important;padding-top:calc(var(--pt,10px) + .1em) !important;padding-bottom:calc(var(--pt,10px) - .1em) !important}}
+
+/* фон */
+.bg{left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.vid{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;visibility:hidden;opacity:0}
+#dim{inset:0;background:rgba(0,0,0,.2)}
+
+/* великі тези 92–94 */
+.bigwrap{left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.big{display:inline-block;font-size:130px;line-height:1;letter-spacing:-.02em;text-align:center;white-space:nowrap}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .06em;margin:0 -.02em -.06em}
+.wi{display:inline-block}
+#corner{left:100px;top:80px;width:786px;font-size:64px;line-height:1.05;letter-spacing:-.03em}
+#corner span{display:inline}
+
+/* хедер */
+#header{left:100px;top:80px;width:1720px;height:42px;display:flex;justify-content:space-between;align-items:center}
+.label{background:var(--blue);color:#000;font-size:30px;line-height:22px;letter-spacing:-.02em;padding:10px 15px;white-space:nowrap}
+#logo{width:198px;height:35.4px;display:block}
+
+/* заголовок на слайдах доменів */
+.lot{left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#headline svg{filter:drop-shadow(0 0 28px rgba(0,0,0,.85))}
+#headline .b,#finalHead .b{color:var(--blue)}
+#finalHead{left:100px;top:200px;width:1313px;font-size:64px;line-height:1.05;letter-spacing:-.03em}
+
+/* блок домену */
+.block{left:906px;top:200px;width:914px;height:823px;padding:5px 0 15px 50px;display:flex;flex-direction:column;gap:56px}
+.block .ln{position:absolute;background:var(--line)}
+.block .lnL{left:0;top:0;width:1.3px;height:100%;transform-origin:top}
+.block .lnB{left:0;bottom:0;height:1.3px;width:100%;transform-origin:left}
+.tag{align-self:flex-start;background:#fff;color:#000;font-size:32px;line-height:23px;padding:10px 15px;white-space:nowrap}
+.cards{display:flex;flex-wrap:wrap;gap:20px 12px;width:862.7px}
+.card{display:flex;flex-direction:column;gap:12px;width:279px}
+.ph{width:279px;height:172px;overflow:hidden;background:#1f1f24}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card p{font-size:24px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 30px;width:862.7px}
+.chip{--pt:12px;border:1.3px solid var(--line);padding:12px 14px;font-size:26px;line-height:19px;letter-spacing:-.02em;white-space:nowrap}
+.block.cyber{gap:40px}
+.grp{display:flex;flex-direction:column;gap:16px}
+.grp h3{font-size:26px;line-height:1;letter-spacing:-.02em;font-weight:600}
+.block.cyber .ph{height:150px}
+.block.cyber .cards{flex-wrap:nowrap}
+.block.cyber .chips{justify-content:flex-start;gap:10px}
+
+/* фінал */
+#panel{left:100px;bottom:80px;width:1720px;padding:30px;background:rgba(0,0,0,.6);display:flex;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:24px}
+.col .tag{font-size:28px;line-height:20px}
+.col .chips{width:100%;justify-content:flex-start;gap:10px}
+.col .chip{font-size:22px;line-height:16px}
+.col h3{font-size:26px;line-height:19px;font-weight:600}
+.div{width:1px;background:var(--line);transform-origin:top;flex:none}
+
+/* навігація сайту */
+.nav{position:absolute;left:100px;right:100px;bottom:16px;height:40px;display:flex;align-items:center;justify-content:space-between;z-index:20;cursor:default}
+.nchip{font:13px/1 var(--wideB);text-transform:uppercase;padding:9px 12px;border:1.3px solid var(--line);background:rgba(0,0,0,.6)}
+.ctrl{display:flex;align-items:center;gap:8px}
+.ctrl button{font:16px/1 var(--reg);color:#fff;background:rgba(0,0,0,.6);border:1.3px solid var(--line);height:40px;padding:0 14px;cursor:pointer}
+.ctrl button:hover,.ctrl button:focus-visible{border-color:var(--blue);outline:none}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.ctrl .sq{width:40px;padding:0;font-size:18px}
+.count{min-width:64px;text-align:center;font:16px/1 var(--reg);color:var(--grey);font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:21;pointer-events:none}
+.prog i{display:block;height:100%;width:0;background:var(--blue)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage" aria-label="Four domains">
+  <img class="abs bg o" id="bgScene" src="img/scene.webp?v=2x" alt="">
+  <img class="abs bg o" id="bgAir" src="img/air_bg.webp?v=2x" alt="">
+  <img class="abs bg o" id="bgLand" src="img/land_bg.webp?v=2x" alt="">
+  <img class="abs bg o" id="bgSea" src="img/sea_bg.webp?v=2x" alt="">
+  <img class="abs bg o" id="bgCyber" src="img/cyber_bg.webp?v=2x" alt="">
+  <img class="abs bg o" id="bgFinal" src="img/final_bg.webp?v=2x" alt="">
+  <div id="vids"></div>
+  <div class="abs o" id="dim"></div>
+
+  <div class="abs o lot" id="lotIntro" aria-label="Four domains. Hundreds of technologies. And new ones every month."></div>
+
+  <div class="abs o" id="header"><span class="label wh trim" id="lab">Four domains</span><img id="logo" src="img/logo.png" alt="MISSION"></div>
+  <div class="abs o lot" id="headline" aria-label="Four domains. Hundreds of technologies. And new ones every month."></div>
+  <p class="abs kd o" id="finalHead"><span id="fh0">Four domains. Hundreds of technologies. </span><span class="b" id="fh1">And new ones<br>every month.</span></p>
+
+  <div id="blocks"></div>
+  <div class="abs o" id="panel"></div>
+
+  <nav class="nav" id="nav" aria-label="Site navigation">
+    
+    <div class="ctrl">
+      <button class="sq" id="restart" aria-label="Restart" title="З початку">↺</button>
+      <button id="back" aria-label="Back">← Back</button>
+      <span class="count" id="count" aria-live="polite">1 / 6</span>
+      <button id="next" aria-label="Next">Next →</button>
+      <button class="sq" id="fs" aria-label="Full Screen" title="Full Screen (F)">⛶</button>
+    </div>
+  </nav>
+  <div class="prog"><i id="bar"></i></div>
+</div>
+
+<script src="lottie.js"></script>
+<script src="lot-intro.js"></script>
+<script src="lot-headline.js"></script>
+<script src="deck.js?v=8"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

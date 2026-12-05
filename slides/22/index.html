@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue streams — MISSION</title>
+<link rel="stylesheet" href="assets/css/slide.css">
+</head>
+<body>
+<div class="viewport" id="viewport">
+  <div class="stage" id="stage">
+    <section class="slide" id="revenue-streams" aria-label="Revenue streams" aria-hidden="false">
+
+      <!-- Вступ: заголовок між дужками -->
+      <h1 class="intro-title" id="introTitle" aria-hidden="true"><span class="blue">REVENUE</span><br>STREAMS</h1>
+
+      <!-- Основний інтерфейс -->
+      <header class="header">
+        <div class="label rv" style="--d:0ms"><span>THE BUSINESS</span></div>
+        <img class="logo rv" style="--d:40ms" src="assets/img/logo.svg" width="198" height="35" alt="MISSION">
+      </header>
+
+      <h2 class="headline rv" style="--d:70ms">REVENUE STREAMS</h2>
+
+      <div class="streams" id="streams">
+        <article class="row rv" data-i="0" data-s="closed" tabindex="0" style="--d:210ms" aria-expanded="false">
+          <i class="tl" aria-hidden="true"></i>
+          <div class="num"><span>01</span></div>
+          <div class="txt">
+            <h3>TURNKEY SECURITY SYSTEMS + MISSION CENTRE</h3>
+            <p>Defense as a service — air defense, infrastructure protection, drone brigades, run from a Mission Centre.</p>
+          </div>
+        </article>
+        <article class="row rv" data-i="1" data-s="closed" tabindex="0" style="--d:270ms" aria-expanded="false">
+          <i class="tl" aria-hidden="true"></i>
+          <div class="num"><span>02</span></div>
+          <div class="txt">
+            <h3>STANDALONE PRODUCTS</h3>
+            <p>All products in the Mission ecosystem — drones, robots, missiles, software and sensors.</p>
+          </div>
+        </article>
+        <article class="row rv" data-i="2" data-s="closed" tabindex="0" style="--d:330ms" aria-expanded="false">
+          <i class="tl" aria-hidden="true"></i>
+          <div class="num"><span>03</span></div>
+          <div class="txt">
+            <h3>MANUFACTURING LICENSES</h3>
+            <p>Our technologies, produced in your country: local factories, local supply chains, sovereignty.</p>
+          </div>
+        </article>
+        <article class="row rv" data-i="3" data-s="closed" tabindex="0" style="--d:390ms" aria-expanded="false">
+          <i class="tl" aria-hidden="true"></i>
+          <div class="num"><span>04</span></div>
+          <div class="txt">
+            <h3>FUTURE DUAL-USE</h3>
+            <p>Civil security, border security, VIP protection, wildfire detection  and response, search and rescue.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Зона наведення: усі 980×828 колонки пунктів; пункт визначається за геометрією поточного стану -->
+      <div class="zones" id="zones" aria-hidden="true"></div>
+
+      <!-- Медіаблок: лише ролики з вмонтованими дужками -->
+      <div class="media" id="media" aria-hidden="true">
+        <video data-i="0" src="assets/video/01.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+        <video data-i="1" src="assets/video/02.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+        <video data-i="2" src="assets/video/03.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+        <video data-i="3" src="assets/video/04.mp4" muted playsinline preload="auto" disablepictureinpicture></video>
+      </div>
+
+      <!-- HTML-знак [+]: дужки з вступу, перетворюються на знак і їдуть у лівий нижній кут -->
+      <svg class="sign" id="sign" viewBox="0 0 1920 1080" aria-hidden="true">
+        <path id="bL" fill="#fff"/>
+        <path id="bR" fill="#fff"/>
+        <rect id="pH" fill="#B2B2B2"/>
+        <rect id="pV" fill="#B2B2B2"/>
+      </svg>
+    </section>
+  </div>
+
+  <nav class="player" id="player" aria-label="Slide navigation">
+    <button type="button" id="btnBack" aria-label="Previous slide" disabled>← Back</button>
+    <span class="counter" id="counter" aria-live="polite">1 / 1</span>
+    <button type="button" id="btnNext" aria-label="Next slide">Next →</button>
+    <button type="button" id="btnFs" aria-label="Full screen">⛶</button>
+  </nav>
+</div>
+<script src="assets/js/slide.js"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

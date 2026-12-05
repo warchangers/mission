@@ -1,0 +1,41 @@
+/* ===== 11 · Mission centre (Figma 117:3047, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from the Figma frame. */
+
+/* Header: logo left, label right (as in the approved frame) */
+.s11-hdr{position:absolute;left:100px;top:80px;width:1720px;height:50px;display:flex;justify-content:space-between;align-items:center}
+.s11-label{display:flex;background:var(--blue);padding:10px 15px}
+.s11-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap}
+
+/* Right column: title + eyebrow */
+.s11-head{position:absolute;left:1112px;top:200px;width:708px;display:flex;flex-direction:column;align-items:flex-end;gap:32px;text-align:right;color:#fff}
+.s11-title{font-family:var(--wide-heavy);font-weight:normal;font-size:100px;line-height:1;letter-spacing:-2px;width:100%}
+.s11-eyebrow{font-family:var(--key-demi);font-size:38px;line-height:1;letter-spacing:-.76px;text-transform:uppercase;white-space:nowrap}
+
+/* Three pillars */
+.s11-pillars{position:absolute;left:1112px;top:567px;width:707px;display:flex;flex-direction:column;text-align:right}
+.s11-pillar{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:20px;padding:32px}
+.s11-pillar:not(:last-child){padding-bottom:33.3px} /* 32 + 1.3 border, as in Figma */
+.s11-rule{position:absolute;left:0;right:0;bottom:0;height:1.3px;background:var(--line);transform-origin:left center}
+.s11-p-title{font-family:var(--wide-bold);font-size:36px;line-height:1;letter-spacing:-.72px;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.s11-p-desc{font-family:var(--key-reg);font-size:30px;line-height:1.1;letter-spacing:-.6px;color:var(--g2)}
+
+/* Brand brackets [ ] — vector, split in two halves so they can open */
+.s11-br{position:absolute;top:399px;height:396px;display:block}
+.s11-br.l{left:100px;width:121px}
+.s11-br.r{left:862px;width:122px}
+
+/* Video in place of the photo */
+.s11-media{position:absolute;left:221px;top:204px;width:642px;height:784px;overflow:hidden;background:#0d0d0d}
+.s11-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+
+/* Grid overlay + section label */
+.s11-grid{position:absolute;left:221px;top:204px;width:641px;height:786px;overflow:hidden;pointer-events:none}
+.s11-lines{position:absolute;inset:0;transform-origin:center center} /* widens together with the brackets */
+.s11-gv{position:absolute;top:0;width:1px;height:786px;background:rgba(255,255,255,.3);transform-origin:center top}
+.s11-gh{position:absolute;left:0;width:642px;height:.975px;background:rgba(255,255,255,.3);transform-origin:left center}
+.s11-section{position:absolute;left:1px;top:373px;width:639px;height:39.117px;background:#fff;display:flex;align-items:center;justify-content:center;padding:6.559px 10.931px}
+.s11-section span{font-family:var(--wide-heavy);font-size:34.98px;line-height:34.98px;letter-spacing:.3498px;text-transform:uppercase;color:#000;white-space:nowrap}
+@supports (text-box: trim-both cap alphabetic){
+  .s11-section{height:auto}
+  .s11-section span{text-box:trim-both cap alphabetic}
+}

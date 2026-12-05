@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>MISSION DEFENSE PARTNERS — The Solution</title>
+<link rel="stylesheet" href="assets/css/solution.css">
+</head>
+<body>
+<main class="viewport" id="viewport">
+  <div class="stage" id="stage">
+
+    <!-- THE SOLUTION (Figma 175:3797). Slide ID: the-solution -->
+    <section class="slide" id="the-solution" aria-label="The Solution">
+
+      <!-- depth 1: photo (one whole image in its final crop, with a margin for parallax) -->
+      <div class="layer l-photo" data-depth="1">
+        <div class="photo-reveal" id="photoReveal">
+          <img class="photo" src="assets/img/solution-photo.jpg" alt="" aria-hidden="true">
+        </div>
+      </div>
+
+      <!-- depth 2: grid — every line, incl. dividers between tiles, moves as ONE layer (white 16 %, 1.3 px).
+           Drawn 40 px past each slide edge so no line end shows while moving. Stacked UNDER the content: the tiles' black field hides it. -->
+      <div class="layer l-grid" data-depth="2">
+        <svg class="grid" id="grid" viewBox="-40 -40 2000 1160" aria-hidden="true">
+          <g fill="#fff" fill-opacity=".16">
+            <rect x="220" y="-40" width="1.3" height="1160"/><rect x="516" y="-40" width="1.3" height="1160"/>
+            <rect x="812" y="-40" width="1.3" height="1160"/><rect x="1108" y="-40" width="1.3" height="1160"/>
+            <rect x="1404" y="-40" width="1.3" height="1160"/><rect x="1700" y="-40" width="1.3" height="1160"/>
+            <rect x="-40" y="167" width="2000" height="1.3"/><rect x="-40" y="700" width="2000" height="1.3"/>
+            <rect x="-40" y="850" width="2000" height="1.3"/><rect x="-40" y="1000" width="2000" height="1.3"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- depth 3: content — tiles, title, tagline and logo move together, same amplitude -->
+      <div class="layer l-content" data-depth="3">
+        <!-- logo: Lottie runs inside this box; parallax is on the shared content layer -->
+        <div class="logo-box">
+          <div class="logo-anim" id="logoAnim" role="img" aria-label="MISSION"></div>
+          <img class="logo-static" src="assets/img/logo-mission.svg" alt="MISSION" width="198" height="35">
+        </div>
+        <div class="title-box">
+          <h1 class="title" data-in="title">THE<br>SOLUTION</h1>
+          <p class="tagline" data-in="tagline">We bring Ukraine's experience to your country.</p>
+        </div>
+        <div class="agenda" data-in="agenda">
+          <ul class="items">
+            <li data-in="item">Mission Centre</li>
+            <li data-in="item">Mission Tablet</li>
+            <li data-in="item">Everything flows into one centre</li>
+            <li data-in="item">Mission Protocol</li>
+            <li data-in="item">Mission AI</li>
+            <li data-in="item">How we build it</li>
+            <li data-in="item">Illustrative scenario: Poland</li>
+            <li data-in="item">Capabilities</li>
+            <li data-in="item">Innovation cycle</li>
+            <li data-in="item">Why Mission</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="controls" aria-label="Slide navigation">
+  <button class="ctl" id="prev" aria-label="Previous slide">&#8592; Back</button>
+  <span class="counter" aria-live="polite">1 / 1</span>
+  <button class="ctl" id="next" aria-label="Next slide">Next &#8594;</button>
+  <button class="ctl" id="fs" aria-label="Fullscreen (F)">&#x26F6;</button>
+</nav>
+<button class="replay" id="replay" title="Replay intro (R)">↻ intro</button>
+
+<script src="vendor/lottie/lottie_svg.min.js"></script>
+<script src="assets/anim/MISSION.js"></script>
+<script src="assets/js/solution.js"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

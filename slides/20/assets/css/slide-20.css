@@ -1,0 +1,40 @@
+/* ===== 20 · Why Mission (Figma 117:3213, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+#why-mission{background:#000}
+
+.s20-label{position:absolute;left:100px;top:80px;display:flex;background:var(--blue);padding:10px 15px}
+.s20-label span{font-family:var(--wide-heavy);font-size:30px;line-height:1;letter-spacing:-.6px;text-transform:uppercase;color:#000;white-space:nowrap;text-box:trim-both cap alphabetic}
+.s20-logo{position:absolute;left:1590px;top:83.5px;width:198px;height:35px}
+
+.s20-title{position:absolute;left:100px;top:172px;width:1688px;font-family:var(--key-demi);font-weight:normal;font-size:45px;line-height:1;color:var(--g2)}
+.s20-title .w{color:#fff}
+
+/* Comparison table: 376 | flex | 354.48 | 227.88, header 163 px, 6 rows × 82 px */
+.s20-table{position:absolute;left:100px;top:318px;width:1688px;height:655px;display:flex;flex-direction:column;overflow:hidden}
+.s20-row{display:grid;grid-template-columns:376px 1fr 354.48px 227.88px;flex:1 1 0;min-height:0}
+.s20-row.s20-head{flex:0 0 163px}
+.s20-row .c{display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;padding:0 16.88px;
+  border-right:1.5px solid #525252;border-bottom:1.5px solid #525252;transition:background-color .3s ease}
+.s20-row .c.cap{align-items:flex-start;background:#fff;padding-left:16px}
+.s20-row .c.ms{background:var(--blue);border-right:0;border-bottom-color:#000}
+
+/* header */
+.s20-head .cap p{font-family:var(--key-demi);font-size:30px;line-height:1.12;color:#000;white-space:nowrap}   /* Figma: Bricolage Grotesque ExtraBold, replaced by the brand font */
+.s20-head .h{font-family:var(--key-demi);font-size:30px;line-height:1.12;color:#fff;white-space:nowrap}
+.s20-head .west{gap:13.5px;padding:10px 0 0}
+.s20-head .west img{display:block;width:729px;height:67px}
+.s20-head .ua{gap:14px}
+.s20-head .ua img{display:block;width:290px;height:45px}
+.s20-head .ms{gap:13.5px}
+.s20-head .ms .sub{font-family:var(--key-reg);font-size:21.944px;line-height:1.12;color:#fff;text-align:center}
+
+/* body rows */
+.s20-row .cap p{font-family:var(--key-demi);font-size:25px;line-height:1.12;color:#000}
+.s20-row .v p{font-family:var(--key-reg);font-size:32.072px;line-height:1.12;color:#fff;opacity:.7;white-space:nowrap;transition:opacity .3s ease}
+.s20-row:not(.s20-head) .ms p{font-family:var(--key-demi);font-size:32.072px;line-height:1.12;color:#fff;white-space:nowrap}
+
+/* Hover (task 03.12): the hovered row is highlighted with a background */
+.s20-row:not(.s20-head):hover .c.v{background:#2a2a3d}
+.s20-row:not(.s20-head):hover .c.v p{opacity:1}
+.s20-row:not(.s20-head):hover .c.cap{background:#e3e3ff}
+.s20-row:not(.s20-head):hover .c.ms{background:#6566ff}

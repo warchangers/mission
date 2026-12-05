@@ -1,0 +1,49 @@
+/* ===== 14 · Mission Protocol (Figma 117:3092, file WxzAsoZQ8CmHBqvVZWXG76) =====
+   All coordinates are slide pixels taken from Figma. */
+
+.s14-logo{position:absolute;left:1622px;top:87.5px;z-index:3}
+
+/* Thesis */
+.s14-thesis{position:absolute;left:100px;top:80px;width:800px;display:flex;flex-direction:column;gap:20px;z-index:2}
+.s14-title{font-family:var(--wide-heavy);font-weight:normal;font-size:100px;line-height:1;letter-spacing:-2px;color:#fff;white-space:nowrap}
+.s14-sub{font-family:var(--key-demi);font-size:40px;line-height:1.08;letter-spacing:-1.2px;color:#fff}
+.s14-lead{font-family:var(--key-reg);font-size:28px;line-height:1.1;letter-spacing:-.56px;color:var(--g2)}
+
+/* 4 steps */
+.s14-steps{position:absolute;left:100px;top:491px;width:800px;height:370px;display:flex;flex-direction:column;z-index:2}
+.s14-step{position:relative;flex:1;display:flex;align-items:center;gap:24px;padding:26px 0 26px;padding-top:27.3px}
+.s14-step:last-child{padding-bottom:27.3px}
+.s14-rule{position:absolute;left:0;right:0;top:0;height:1.3px;background:var(--line);transform-origin:left center}
+.s14-rule.bottom{top:auto;bottom:0}
+.s14-step .n{width:36px;flex:none;font-family:var(--wide-heavy);font-size:20px;line-height:1;letter-spacing:-.4px;color:var(--g8)}
+.s14-step .t{width:250px;flex:none;font-family:var(--wide-heavy);font-size:28px;line-height:1;letter-spacing:-.56px;color:#fff}
+.s14-step .d{flex:1;align-self:stretch;font-family:var(--key-reg);font-size:26px;line-height:1.1;letter-spacing:-.52px;color:var(--g2)}
+
+/* Summary tags */
+.s14-tags{position:absolute;left:100px;top:915px;display:flex;gap:7.311px;align-items:center;z-index:2}
+.s14-tag{display:flex;align-items:center;background:#fff;padding:13.16px 14.623px;height:45.8px}
+.s14-tag span{font-family:var(--wide-heavy);font-size:26.321px;line-height:19.5px;letter-spacing:-.7896px;text-transform:uppercase;color:#000;white-space:pre}
+@supports (text-box: trim-both cap alphabetic){
+  .s14-tag{height:auto}.s14-tag span{line-height:1;text-box:trim-both cap alphabetic}
+}
+
+/* Scheme — slide coordinates (Figma 117:3092, updated) */
+.s14-scheme{position:absolute;inset:0;z-index:1;pointer-events:none}
+.s14-sphere{position:absolute;left:914px;top:113px;width:976px;height:967px;display:block}
+.s14-glow{position:absolute;left:1290px;top:461px;width:226px;height:226px;border-radius:50%;background:#000;filter:blur(64px)}
+.s14-core{position:absolute;left:1403px;top:542px;transform:translateX(-50%);font-family:var(--wide-heavy);font-size:36.561px;line-height:1;letter-spacing:-.7312px;color:#fff;text-align:center;white-space:nowrap;z-index:2}
+@supports (text-box: trim-both cap alphabetic){ .s14-core{text-box:trim-both cap alphabetic} }
+.s14-svg{position:absolute;left:0;top:0;overflow:visible;z-index:1}   /* links run under the pictures and the title */
+.s14-link{stroke:#fff;stroke-width:1;fill:none}
+#s14-nodes{position:absolute;inset:0;z-index:3}
+.s14-node{pointer-events:auto;cursor:default;will-change:transform}
+.s14-node{position:absolute;display:flex;flex-direction:column;align-items:flex-start}
+.s14-node .lbl{display:flex;background:#fff;padding:5px 3px;height:21.8px;align-items:center}
+.s14-node .lbl span{font-family:var(--wide-heavy);font-size:16px;line-height:12px;text-transform:uppercase;color:#000;white-space:nowrap}
+@supports (text-box: trim-both cap alphabetic){ .s14-node .lbl{height:auto} .s14-node .lbl span{line-height:1;text-box:trim-both cap alphabetic} }
+.s14-node .pic{position:relative;display:block}
+.s14-node .pic img{display:block;width:100%;height:100%}
+.s14-node .frame{position:absolute;inset:0;border:1.5px solid #4849FF;opacity:0}
+.s14-core{transform-origin:50% 50%}
+/* impulses node → MISSION PROTOCOL (canvas, same look as slide 18): above the lines, under the pictures */
+.s14-pulsecv{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;z-index:2;pointer-events:none}

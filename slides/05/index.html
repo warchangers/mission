@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISSION · The new war</title>
+<style>
+/* VOICE: MISSION presentation-site, dark, precise; evidence, not illustration
+   IDEA: drone warfare across three domains — sea, land, air — shown as live footage
+   PICTURE: Figma 1:904 — headline left, three vertical 9:16 videos with domain tags
+   COLOUR and TYPE: black / white / #5E5E5E / Mission Blue #4849FF; Cy Grotesk Std
+   LAYOUT: 1920×1080 stage, fields 100; videos 410×728 from x587.4 y200 */
+@font-face{font-family:"CG Wide Heavy";src:url(fonts/CyGroteskStd-WideHeavy.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Wide Bold";src:url(fonts/CyGroteskStd-WideBold.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:"CG Key Demi";src:url(fonts/CyGroteskStd-KeyDemi.woff2) format("woff2");font-weight:100 900;font-display:block}
+:root{--blue:#4849FF;--line:#5E5E5E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden;color:#fff}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#000}
+.wh{font-family:"CG Wide Heavy",sans-serif;text-transform:uppercase}
+.wb{font-family:"CG Wide Bold",sans-serif;text-transform:uppercase}
+.kd{font-family:"CG Key Demi",sans-serif}
+.trim{line-height:1;text-box:trim-both cap alphabetic}
+.header{position:absolute;left:100px;top:80px;width:1720px;height:42px;display:flex;justify-content:space-between;align-items:center}
+.label{background:var(--blue);color:#000;font-size:30px;letter-spacing:-.02em;padding:10px 15px;white-space:nowrap}
+@supports not (text-box:trim-both cap alphabetic){.label{line-height:.73em;padding:calc(10px + .1em) 15px calc(10px - .1em)}}
+.logo{width:198px;height:35.4px;display:block}
+.headline{position:absolute;left:100px;top:200px;width:472px;font-size:72px;line-height:1;letter-spacing:-.03em;font-weight:normal}
+.headline .b{color:var(--blue)}
+.lm{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.li{display:block}
+.doms{position:absolute;left:587.4px;top:200px;display:flex;align-items:flex-start}
+.dom{width:410px;display:flex;flex-direction:column;gap:20px}
+.vid{position:relative;width:410px;height:728px;overflow:hidden;background:#111}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.tagw{padding:0 20px}
+.tag{display:inline-block;background:var(--blue);color:#000;font-size:20px;line-height:1;padding:6px 10px}
+.div{align-self:stretch;width:1.3px;background:var(--line);transform-origin:top}
+.pre .header,.pre .headline,.pre .doms{visibility:hidden}
+/* панель перегляду (гайд §9.4) */
+.panel{position:fixed;right:24px;bottom:20px;display:flex;align-items:center;gap:8px;z-index:20;opacity:.35;transition:opacity .25s}
+.panel:hover,.panel:focus-within,.panel.awake{opacity:1}
+.panel button{font:16px/1 "CG Key Regular",sans-serif;color:#fff;background:rgba(0,0,0,.6);border:1.3px solid var(--line);height:40px;padding:0 14px;cursor:pointer}
+.panel button:hover,.panel button:focus-visible{border-color:var(--blue);outline:none}
+.panel button:disabled{opacity:.35;cursor:default}
+.panel .sq{width:40px;padding:0;font-size:18px;text-align:center}
+.panel .count{min-width:56px;text-align:center;font:16px/1 "CG Key Regular",sans-serif;color:var(--grey)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="stage pre" id="stage">
+  <div class="header"><span class="label wh trim" id="lab">The new war</span><svg class="logo" id="logo" viewBox="0 0 198 36" aria-label="MISSION" role="img"><path fill="#fff" d="M157.709 9.37921L165.527 23.7085V9.37921H171.015V25.6078H161.03L153.213 11.2784V25.6078H147.724V9.37921H157.709ZM140.137 17.4948C140.137 13.9463 137.694 12.2789 132.504 12.2789C127.313 12.2789 124.87 13.9489 124.87 17.4948C124.87 21.0407 127.313 22.7107 132.504 22.7107C137.694 22.7107 140.137 21.0407 140.137 17.4948ZM118.669 17.5886C118.669 11.9767 123.766 9.03268 132.69 9.03268C141.614 9.03268 146.341 11.9767 146.341 17.401C146.341 22.8253 141.244 25.9569 132.32 25.9569C123.396 25.9569 118.669 23.0129 118.669 17.5886ZM117.285 9.37921V25.6078H111.797V9.37921H117.285ZM88.0011 13.9932C88.0011 10.562 91.9217 9.03268 98.817 9.03268C107.257 9.03268 109.885 10.8877 110.025 14.7358L104.306 15.3845C104.075 12.3466 102.184 12.2789 98.9782 12.2789C94.827 12.2789 93.72 12.5577 93.72 14.0636C93.72 15.0849 94.2745 15.7336 97.895 15.9889L100.546 16.1739C107.532 16.6611 110.462 17.5417 110.462 20.7645C110.462 24.3572 106.772 25.9569 99.1851 25.9569C91.1603 25.9569 87.7943 24.24 87.7473 20.1835L93.5132 19.7197C93.5363 22.4553 95.5653 22.7107 98.7237 22.7107C103.383 22.7107 104.697 22.4553 104.697 20.926C104.697 19.9047 104.098 19.2794 100.108 19.0007L97.48 18.8157C91.2766 18.3754 88.0039 17.3775 88.0039 13.9932H88.0011ZM64.4806 13.9932C64.4806 10.562 68.4012 9.03268 75.2965 9.03268C83.7363 9.03268 86.3641 10.8877 86.5035 14.7358L80.7847 15.3845C80.554 12.3466 78.6625 12.2789 75.4571 12.2789C71.3059 12.2789 70.1995 12.5577 70.1995 14.0636C70.1995 15.0849 70.754 15.7336 74.3738 15.9889L77.0247 16.1739C84.0112 16.6611 86.9417 17.5417 86.9417 20.7645C86.9417 24.3572 83.2519 25.9569 75.6646 25.9569C67.6394 25.9569 64.2734 24.24 64.2267 20.1835L69.992 19.7197C70.0158 22.4553 72.0448 22.7107 75.2033 22.7107C79.862 22.7107 81.1759 22.4553 81.1759 20.926C81.1759 19.9047 80.5778 19.2794 76.5872 19.0007L73.9595 18.8157C67.756 18.3754 64.4832 17.3775 64.4832 13.9932H64.4806ZM62.913 9.37921V25.6078H57.4247V9.37921H62.913ZM36.902 9.37921L41.0065 21.5278L45.1111 9.37921H54.8878V25.6078H49.3996V11.2784L44.5565 25.6078H37.3166L32.4736 11.2784V25.6078H26.9853V9.37921H36.902ZM11.5311 25.6104H26.9879V35H0V0H26.9853V9.38962H11.5285V25.6104H11.5311ZM171.015 0V9.38962H186.472V25.6104H171.015V35H198V0H171.015Z"/></svg></div>
+  <h1 class="headline kd" id="headline"><span class="lm"><span class="li">Drone</span></span><span class="lm"><span class="li">warfare</span></span><span class="lm"><span class="li b">has</span></span><span class="lm"><span class="li b">changed</span></span><span class="lm"><span class="li b">the world.</span></span></h1>
+  <div class="doms" id="doms"><div class="dom" data-k="sea"><div class="vid"><video src="video/sea.mp4" poster="video/sea.jpg" muted loop playsinline preload="auto"></video></div><div class="tagw"><span class="tag wb">SEA</span></div></div><i class="div"></i><div class="dom" data-k="land"><div class="vid"><video src="video/land.mp4" poster="video/land.jpg" muted loop playsinline preload="auto"></video></div><div class="tagw"><span class="tag wb">LAND</span></div></div><i class="div"></i><div class="dom" data-k="air"><div class="vid"><video src="video/air.mp4" poster="video/air.jpg" muted loop playsinline preload="auto"></video></div><div class="tagw"><span class="tag wb">AIR</span></div></div></div>
+</div>
+<nav class="panel" id="panel" aria-label="Slide navigation">
+  <button class="sq" id="replay" aria-label="Replay" title="Ще раз">↺</button>
+  <button id="back" aria-label="Back" disabled>← Back</button>
+  <span class="count" aria-live="polite">1 / 1</span>
+  <button id="next" aria-label="Next">Next →</button>
+  <button class="sq" id="fs" aria-label="Full Screen" title="Full Screen (F)">⛶</button>
+</nav>
+<script src="deck.js?v=2"></script>
+<script src="../../deck-embed.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+/* Cy Grotesk Std (Kobuzan) — loaded from this build (guide 9.3a) */
+@font-face{font-family:"Cy Grotesk Key";src:url("../fonts/CyGroteskStd-KeyRegular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Key";src:url("../fonts/CyGroteskStd-KeyDemi.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:"Cy Grotesk Wide";src:url("../fonts/CyGroteskStd-WideBold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:block}
+
+/* Figma section «27» — all positions in slide px (1920×1080) */
+:root{--key:"Cy Grotesk Key",system-ui,sans-serif;--wide:"Cy Grotesk Wide","Arial Black",sans-serif;--blue:#4849FF;--line:#5E5E5E;--g1:#B2B2B2;--g2:#8C8C8C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{font-family:var(--key);font-weight:400;-webkit-font-smoothing:antialiased}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5));background:#000;overflow:hidden}
+.slide{position:absolute;inset:0}
+
+/* shared */
+.label{position:absolute;left:100px;top:80px;width:428px;height:42px;background:var(--blue);padding:10px 15px}
+.label span{display:block;font-family:var(--wide);font-weight:800;font-size:30px;line-height:22px;letter-spacing:-.02em;text-transform:uppercase;color:#000;white-space:nowrap}
+.logo{position:absolute;left:1622px;top:83.5px;width:198px;height:35px}   /* static on this slide */
+.count{position:absolute;left:100px;top:172px;font-weight:600;font-size:48px;line-height:48px;letter-spacing:-.03em;white-space:nowrap}
+.cta{position:absolute;left:100px;top:958px;height:42px;background:#fff;color:#000;padding:12px 16px;font-weight:600;font-size:24px;line-height:18px;letter-spacing:-.02em;white-space:nowrap}
+.nda{position:absolute;left:442px;top:967px;font-size:22px;line-height:24px;color:var(--g2);white-space:nowrap}
+
+/* states 01–05 */
+.states{position:absolute;inset:0}
+.nav{position:absolute;left:100px;top:246px;width:1720px;height:38px;display:flex;gap:20px}
+.nav-item{all:unset;position:relative;height:38px;cursor:pointer;flex:none}
+.ind{position:absolute;left:0;top:0;width:100%;height:1.3px;background:var(--line);transform-origin:0 50%;overflow:hidden;transition:height .3s}
+.nav-item.on .ind{height:4px}
+/* time indicator (guide 9.6.5): violet fill 0 → 100 % over the product's 7 s, driven by the same clock as the switching */
+.fill{position:absolute;inset:0;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+.lab{position:absolute;left:0;top:16px;display:flex;gap:10px;align-items:baseline;white-space:nowrap}   /* same top in every state: nothing jumps */
+.num{font-family:var(--wide);font-weight:800;font-size:18px;line-height:18px;letter-spacing:-.02em;color:var(--g2);transition:color .3s}
+.nm{font-weight:600;font-size:20px;line-height:22px;letter-spacing:-.02em;color:#fff;transition:color .3s}
+.nav-item.on .num,.nav-item.on .nm{color:var(--blue)}
+.nav-item:not(.on):hover .nm{color:var(--g1)}
+.nav-item:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+
+.showcase{position:absolute;left:100px;top:318px;width:1720px;height:600px;background:#000}
+.photos{position:absolute;left:0;top:0;width:1080px;height:600px;overflow:hidden;background:#111}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s cubic-bezier(.2,.7,.2,1)}
+.photo.on{opacity:1}
+.panels{position:absolute;left:1128px;top:0;width:592px;height:600px}
+.panel{position:absolute;inset:0;visibility:hidden}
+.panel.on{visibility:visible}
+.head{position:absolute;left:0;top:0;width:592px;display:flex;flex-direction:column;gap:16px}
+.p-num{font-family:var(--wide);font-weight:800;font-size:24px;line-height:24px;letter-spacing:-.02em;color:var(--blue)}
+.p-title{font-weight:600;font-size:50px;line-height:1;letter-spacing:-.03em}
+.p-desc{font-size:26px;line-height:1.2;letter-spacing:-.02em;color:var(--g1)}
+.facts{position:absolute;left:0;top:355.4px;width:592px;height:244.6px}
+.div{display:block;width:592px;height:1.3px;background:var(--line);transform-origin:0 50%}
+.trl{padding:20px 0;display:flex;flex-direction:column;gap:10px;height:132px}
+.trl-v{font-family:var(--wide);font-weight:800;font-size:56px;line-height:56px;letter-spacing:-.02em}
+.trl-n{font-size:22px;line-height:1.2;letter-spacing:-.02em;color:var(--g1)}
+.status{padding-top:24px}
+.plate{display:inline-block;background:var(--blue);padding:12px 16px}
+.plate span{display:block;max-width:247px;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.02em;color:#000}
+
+/* «27 фінал» */
+.final{position:absolute;inset:0;visibility:hidden}
+.final.on{visibility:visible}
+.cards{position:absolute;left:100px;top:244px;width:1720px;height:690px;display:grid;grid-template-columns:342.96px repeat(4,344.26px);box-shadow:inset 0 1.3px 0 var(--line),inset 0 -1.3px 0 var(--line)}
+.card{position:relative;height:690px;padding-top:1.3px}
+.card+.card{box-shadow:inset 1.3px 0 0 var(--line);padding-left:1.3px}
+.c-photo{position:relative;width:342.96px;height:200px;overflow:hidden}
+.c-photo img{position:absolute;object-fit:cover;max-width:none}
+.c-text{position:absolute;left:24px;top:221.3px;width:294.96px}
+.card+.card .c-text,.card+.card .c-facts{left:25.3px}
+.c-num{display:block;font-family:var(--wide);font-weight:800;font-size:20px;line-height:20px;color:var(--g2)}
+.c-title{margin-top:12px;font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.03em}
+.c-desc{margin-top:12px;font-size:21px;line-height:1.2;letter-spacing:-.02em;color:var(--g1)}
+.c-facts{position:absolute;left:24px;top:453.3px;width:294.96px}
+.c-div{display:block;width:100%;height:1.3px;background:var(--line);transform-origin:0 50%}
+.c-trl{display:block;margin-top:16px;font-family:var(--wide);font-weight:800;font-size:32px;line-height:32px;letter-spacing:-.02em}
+.c-note{display:block;margin-top:6px;height:44px;font-size:18px;line-height:1.2;letter-spacing:-.02em;color:var(--g1)}
+.c-div2{position:absolute;top:115.3px}
+.c-status{position:absolute;top:132.6px;font-weight:600;font-size:24px;line-height:1.15;letter-spacing:-.03em;color:var(--blue)}
+
+/* controls (guide 9.4) */
+.controls{position:fixed;right:16px;bottom:14px;display:flex;align-items:center;gap:6px;z-index:10;opacity:.35;transition:opacity .3s}
+.controls:hover,.controls:focus-within,body.show-ui .controls{opacity:1}
+.ctl{font:500 13px/1 system-ui,sans-serif;color:#fff;background:rgba(38,38,38,.85);border:1px solid #404040;padding:9px 12px;cursor:pointer}
+.ctl:hover{background:var(--blue);border-color:var(--blue)}
+.ctr{font:600 13px/1 system-ui,sans-serif;color:#B2B2B2;min-width:52px;text-align:center}
+.replay{position:fixed;left:14px;bottom:14px;z-index:10;font:500 12px/1 system-ui;color:#888;background:rgba(20,20,20,.8);border:1px solid #333;padding:8px 10px;cursor:pointer;opacity:.35}
+.replay:hover{opacity:1;color:#fff}
+body.clean .replay{display:none}
