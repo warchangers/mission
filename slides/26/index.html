@@ -7,6 +7,10 @@
 <link rel="icon" href="data:,">
 <title>MISSION DEFENSE PARTNERS — First acquisition</title>
 <link rel="stylesheet" href="assets/css/slide.css">
+<style id="plate-trim">/* plates: equal visual space above and below the caps (as on Our history) */
+.label,.label *{line-height:1!important;text-box:trim-both cap alphabetic}
+.label{height:auto!important}
+</style>
 </head>
 <body>
 <main class="viewport" id="viewport">
@@ -94,5 +98,6 @@
 <script src="assets/scenes/06-unmanned-surface-vessel-usv/7.js"></script>
 <script src="assets/scenes/07-11-types-of-software/3.js"></script>
 <script src="assets/js/slide.js"></script>
+<script id="plate-trim-js">document.querySelectorAll('.label').forEach(function(e){e.style.setProperty("padding-bottom",getComputedStyle(e).paddingTop,"important")});</script>
 </body>
 </html>

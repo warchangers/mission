@@ -49,6 +49,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .panel .count{min-width:56px;text-align:center;font:16px/1 "CG Key Regular",sans-serif;color:var(--grey)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
+<style id="plate-trim">/* plates: equal visual space above and below the caps (as on Our history) */
+.tag,.tag *{line-height:1!important;text-box:trim-both cap alphabetic}
+.tag{height:auto!important}
+</style>
 </head>
 <body>
 <div class="stage pre" id="stage">
@@ -64,5 +68,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <button class="sq" id="fs" aria-label="Full Screen" title="Full Screen (F)">⛶</button>
 </nav>
 <script src="deck.js?v=2"></script>
+<script id="plate-trim-js">document.querySelectorAll('.tag').forEach(function(e){e.style.setProperty("padding-bottom",getComputedStyle(e).paddingTop,"important")});</script>
 </body>
 </html>

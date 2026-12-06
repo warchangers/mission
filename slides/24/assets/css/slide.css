@@ -143,3 +143,10 @@ body{font-family:"Cy Grotesk Key",system-ui,sans-serif;-webkit-font-smoothing:an
   #globe{display:none}
   .dots,.land,.mesh{opacity:1}.tws{opacity:0}
 }
+
+/* hover focus (06.12): the hovered country stays lit, all other countries are muted */
+.hl,.hl-glow,.dots [data-hl],.pin{transition:opacity .35s var(--ease),fill .35s var(--ease)}
+.hl-focus .hl:not(.is-hover){opacity:.22}
+.hl-focus .hl-glow,.hl-focus.shimmer .glow-a,.hl-focus.shimmer .glow-b{opacity:.25;animation:none}
+.hl-focus .dots [data-hl]:not(.is-hot){opacity:.2}
+.hl-focus .pin:not(.is-hot){opacity:.3}

@@ -19,6 +19,16 @@
   .deck-nav button:focus-visible{outline:2px solid #4849FF;outline-offset:2px}
   .deck-nav .ctr{font:600 13px/1 system-ui,-apple-system,sans-serif;color:#B2B2B2;min-width:56px;text-align:center}
   body.loading .deck-nav{display:none}
+  /* slide picker: click the counter → pick a number or type one */
+  .deck-nav .ctr{background:transparent;border-color:transparent;padding:9px 6px}
+  .deck-nav .ctr:hover{background:rgba(38,38,38,.85)!important;border-color:#404040!important}
+  .jump{position:absolute;right:0;bottom:calc(100% + 8px);width:300px;background:rgba(20,20,20,.96);border:1px solid #404040;padding:12px}
+  .jump form{display:flex;gap:6px;margin-bottom:10px}
+  .jump input{flex:1;min-width:0;font:500 14px/1 system-ui,-apple-system,sans-serif;color:#fff;background:#000;border:1px solid #404040;padding:9px 10px;outline:none}
+  .jump input:focus{border-color:#4849FF}
+  .jump-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+  .jump-grid button{padding:8px 0}
+  .jump-grid button.cur{background:#4849FF;border-color:#4849FF}
   /* preloader: black, MISSION logo opening from the M, percentage bottom centre */
   #pre{position:fixed;inset:0;z-index:20;background:#000;transition:opacity .4s ease}
   #pre.out{opacity:0;pointer-events:none}
@@ -34,7 +44,11 @@
 <iframe id="warm" aria-hidden="true" tabindex="-1"></iframe>
 <nav class="deck-nav" aria-label="Presentation navigation">
   <button id="dBack" aria-label="Previous slide">&#8592; Back</button>
-  <span class="ctr" id="dCtr" aria-live="polite">1 / 29</span>
+  <button class="ctr" id="dCtr" aria-haspopup="dialog" aria-expanded="false" aria-label="Go to slide">1 / 29</button>
+  <div class="jump" id="jump" role="dialog" aria-label="Go to slide" hidden>
+    <form id="jumpForm"><input id="jumpIn" type="number" min="1" max="29" inputmode="numeric" placeholder="Slide №" aria-label="Slide number"><button type="submit">Go</button></form>
+    <div class="jump-grid" id="jumpGrid"></div>
+  </div>
   <button id="dNext" aria-label="Next">Next &#8594;</button>
   <button id="dFs" aria-label="Fullscreen (F)">&#x26F6;</button>
 </nav>
@@ -49,6 +63,14 @@
   var frames = [document.getElementById('fA'), document.getElementById('fB')];
   var bBack = document.getElementById('dBack'), bNext = document.getElementById('dNext'), ctr = document.getElementById('dCtr');
   var cur = -1, act = 0, lastNav = 0, pending = null;
+  var jump = document.getElementById('jump'), grid = document.getElementById('jumpGrid'), jIn = document.getElementById('jumpIn');
+  for (var g = 1; g <= N; g++) { var gb = document.createElement('button'); gb.type = 'button'; gb.textContent = g; gb.setAttribute('aria-label', 'Slide ' + g); grid.appendChild(gb); }
+  function openJump(o) { jump.hidden = !o; ctr.setAttribute('aria-expanded', o); if (o) { jIn.value = ''; jIn.focus(); } else { try { active().contentWindow.focus(); } catch (e) {} } }
+  ctr.addEventListener('click', function () { openJump(jump.hidden); });
+  grid.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; openJump(false); go(+b.textContent - 1); });
+  document.getElementById('jumpForm').addEventListener('submit', function (e) { e.preventDefault(); var v = parseInt(jIn.value, 10); if (v >= 1 && v <= N) { openJump(false); go(v - 1); } else jIn.select(); });
+  document.addEventListener('pointerdown', function (e) { if (!jump.hidden && !e.target.closest('.deck-nav')) openJump(false); });
+  window.addEventListener('blur', function () { if (!jump.hidden) setTimeout(function () { if (document.activeElement && document.activeElement.tagName === 'IFRAME') openJump(false); }, 0); });
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var url = function (i) { return 'slides/' + pad(i + 1) + '/index.html'; };
   var active = function () { return frames[act]; };
@@ -58,6 +80,7 @@
     if (i < 0 || i >= N || i === cur) return;   // bounds of the presentation
     cur = i; lastNav = Date.now();
     ctr.textContent = (i + 1) + ' / ' + N;
+    [].forEach.call(grid.children, function (b, j) { b.classList.toggle('cur', j === i); });
     bBack.disabled = i === 0; bNext.disabled = i === N - 1;
     if (location.hash !== '#' + (i + 1)) history.replaceState(null, '', '#' + (i + 1));
     var back = frames[1 - act], token = {};
@@ -90,6 +113,7 @@
   bBack.addEventListener('click', function () { back(); bBack.blur(); });
   document.getElementById('dFs').addEventListener('click', function () { toggleFs(); this.blur(); });
   document.addEventListener('keydown', function (e) {
+    if (!jump.hidden) { if (e.key === 'Escape') openJump(false); return; }
     if (document.body.classList.contains('loading') || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back(); }

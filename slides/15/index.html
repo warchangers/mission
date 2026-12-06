@@ -8,6 +8,12 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/deck.css">
 <link rel="stylesheet" href="assets/css/slide-15.css?v=12">
+<style id="plate-trim">/* plates: equal visual space above and below the caps (as on Our history) */
+.s15-label,.s15-label *{line-height:1!important;text-box:trim-both cap alphabetic}
+.s15-label{height:auto!important}
+.s15-tag,.s15-tag *{line-height:1!important;text-box:trim-both cap alphabetic}
+.s15-tag{height:auto!important;display:inline-block!important}
+</style>
 </head>
 <body>
 <main class="viewport" id="viewport" aria-roledescription="presentation">
@@ -71,5 +77,6 @@
 <script src="assets/video-dots/scenes/12fe2499-ec77-429f-83f2-b52d50ac261f.js"></script>
 <script src="assets/js/slide-15-dots.js"></script>
 <script src="assets/js/deck.js"></script>
+<script id="plate-trim-js">document.querySelectorAll('.s15-label,.s15-tag').forEach(function(e){e.style.setProperty("padding-bottom",getComputedStyle(e).paddingTop,"important")});</script>
 </body>
 </html>

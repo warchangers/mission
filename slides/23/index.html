@@ -7,6 +7,10 @@
 <title>Слайд 23</title>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/slide.css">
+<style id="plate-trim">/* plates: equal visual space above and below the caps (as on Our history) */
+.tag,.tag *{line-height:1!important;text-box:trim-both cap alphabetic}
+.tag{height:auto!important}
+</style>
 </head>
 <body>
 <main class="viewport" id="viewport">
@@ -35,5 +39,6 @@
   <button type="button" id="btn-fs" aria-label="Full Screen">⛶</button>
 </nav>
 <script src="assets/js/slide.js"></script>
+<script id="plate-trim-js">document.querySelectorAll('.tag').forEach(function(e){e.style.setProperty("padding-bottom",getComputedStyle(e).paddingTop,"important")});</script>
 </body>
 </html>

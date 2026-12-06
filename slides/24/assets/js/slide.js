@@ -14,7 +14,7 @@
   window.addEventListener('resize',fit); document.addEventListener('fullscreenchange',fit); fit();
 
   /* ---------- autoplay timeline (ms) ---------- */
-  var D=5000; // globe intro (ms) before the slide content starts
+  var D=4000; // map opens 1 s earlier (06.12) // globe intro (ms) before the slide content starts
   var T={ label:D+900, logo:D+900, headline:D+1450, highlight:D+2400, shimmer:D+4200, zoom:D+3900, line:D+4800, panel:D+5600, euTag:D+5600,
           g1:D+7200, g2:D+9800, g3:D+10800, item4:D+12400, step:220, ready:D+13000 };
   function add(el){ if(el) el.classList.add('in'); }
@@ -68,7 +68,7 @@
     var ymin=1e9, ymax=-1e9; for(var iy=0;iy<LC.n;iy++){ if(LC.y[iy]<ymin) ymin=LC.y[iy]; if(LC.y[iy]>ymax) ymax=LC.y[iy]; }
     // globe poles sit on the northern- and southernmost points of the map: size and centre follow from that
     var N=D0.n, R=(ymax-ymin)/2, GX=949, GY=(ymax+ymin)/2, gyc=GY, /* centre meridian = lon 12 -> x 949 */ L0=12*DEG, TILT=0;
-    var tROT=4300, tMORPH=3500, mDur=1700, t0=null, done=false;
+    var tROT=3300, tMORPH=2500, mDur=1700, t0=null, done=false;
     function project(o,spin,sp,co,u){
       for(var k=0;k<o.n;k++){
         var dl=o.lon[k]-spin, cd=Math.cos(dl), sd=Math.sin(dl), cl=o.cl[k], sl=o.sl[k];
@@ -155,6 +155,11 @@
       p.classList.toggle('is-off',off);
     });
     $$('.hl').forEach(function(u){ u.classList.toggle('is-hover', !!cat && (src==='map'||src==='pin') && u.getAttribute('data-iso')===apply.iso); });
+    // hover on a country or its name tag: every other country is muted
+    var foc=!!cat && (src==='map'||src==='pin') && !!apply.iso;
+    stage.classList.toggle('hl-focus',foc);
+    $$('.dots [data-hl]').forEach(function(d){ var m=/^d[we]-([A-Z]+)-/.exec(d.id); d.classList.toggle('is-hot',foc && !!m && m[1]===apply.iso); });
+    $$('.pin').forEach(function(p){ p.classList.toggle('is-hot',foc && p.getAttribute('data-name')===apply.iso); });
   }
   function enter(cat,src,iso){
     if(!stage.classList.contains('is-ready')) return;

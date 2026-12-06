@@ -7,6 +7,11 @@
 <link rel="icon" href="data:,">
 <title>MISSION DEFENSE PARTNERS — 01 Cover</title>
 <link rel="stylesheet" href="assets/css/cover.css">
+<style id="plate-trim">/* plates: equal visual space above and below the caps (as on Our history) */
+.tag,.tag *{line-height:1!important;text-box:trim-both cap alphabetic}
+.tag{height:auto!important}
+</style>
+<style>.px-back,.px-front{position:absolute;inset:0;will-change:transform}.px-front{pointer-events:none}</style>
 </head>
 <body>
 <main class="viewport" id="viewport">
@@ -16,7 +21,10 @@
     <section class="slide is-active" id="cover" data-slide="cover" aria-label="Mission Defense Partners">
 
       <!-- live 3D globe (replaces the Figma map placeholder) -->
-      <div class="globe-host" id="globeHost" aria-hidden="true"><div class="markers"></div></div>
+      <div class="px-back" id="pxBack"><div class="globe-host" id="globeHost" aria-hidden="true"><div class="markers"></div></div></div>
+
+      <!-- parallax: grid, tiles, title and logo move together as ONE front layer; the globe is the back layer -->
+      <div class="px-front" id="pxFront">
 
       <!-- intro sign [M] — morphs, then fades out -->
       <div class="sign" id="sign" aria-hidden="true"></div>
@@ -46,6 +54,7 @@
           <p class="t-body" data-in="text">The first drone war's experience — turned into sovereign defense.</p>
         </div>
       </div>
+      </div>
     </section>
 
   </div>
@@ -63,5 +72,18 @@
 <script src="assets/anim/M.js"></script>
 <script src="assets/anim/MISSION.js"></script>
 <script src="assets/js/cover.bundle.js"></script>
+<script id="plate-trim-js">document.querySelectorAll('.tag').forEach(function(e){e.style.setProperty("padding-bottom",getComputedStyle(e).paddingTop,"important")});</script>
+<script>
+/* Cover parallax (guide 9.7.7): front = grid + tiles + title + logo, back = globe. Enabled after the 5 s intro. */
+(function(){var F=document.getElementById('pxFront'),B=document.getElementById('pxBack'),st=document.getElementById('stage');
+var tx=0,ty=0,cx=0,cy=0,w=0,on=false,t0=performance.now(),last=t0;
+addEventListener('mousemove',function(e){var r=st.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;});
+document.addEventListener('mouseleave',function(){tx=ty=0;});
+addEventListener('message',function(e){if(e.data&&e.data.type==='slide:enter'){t0=performance.now();on=false;w=0;}});
+(function f(n){var dt=Math.min(.05,(n-last)/1000);last=n;if(!on&&n-t0>5200)on=true;
+w=on?Math.min(1,w+dt/1.2):0;var k=1-Math.pow(.92,dt*60),ww=w*w*(3-2*w);cx+=(tx*ww-cx)*k;cy+=(ty*ww-cy)*k;
+F.style.transform='translate3d('+(-cx*28).toFixed(2)+'px,'+(-cy*17).toFixed(2)+'px,0)';
+B.style.transform='translate3d('+(-cx*10).toFixed(2)+'px,'+(-cy*6).toFixed(2)+'px,0)';requestAnimationFrame(f);})(t0);})();
+</script>
 </body>
 </html>

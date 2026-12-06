@@ -8,6 +8,10 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/css/deck.css">
 <link rel="stylesheet" href="assets/css/slide-16.css">
+<style id="plate-trim">/* plates: equal visual space above and below the caps (as on Our history) */
+.s16-label,.s16-label *{line-height:1!important;text-box:trim-both cap alphabetic}
+.s16-label{height:auto!important}
+</style>
 </head>
 <body>
 <main class="viewport" id="viewport" aria-roledescription="presentation">
@@ -76,5 +80,6 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/slide-16.js"></script>
 <script src="assets/js/deck.js"></script>
+<script id="plate-trim-js">document.querySelectorAll('.s16-label').forEach(function(e){e.style.setProperty("padding-bottom",getComputedStyle(e).paddingTop,"important")});</script>
 </body>
 </html>
