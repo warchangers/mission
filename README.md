@@ -1,4 +1,3 @@
-# MISSION — web presentation (29 slides)
+# mission
 
-Open `index.html` (double-click locally) or the GitHub Pages link. `#12` at the end of the address opens slide 12.
-Navigation: Back / Next / Fullscreen, ← → and Space.
+Збірку презентації прибрано з репозиторію (18.12.2026). Попередні версії лишаються в історії комітів.
